@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.14.0+20261201.42
 
 - Embed explicit compiled-only runtime snapshots with reproducible esbuild provenance, legal notices and a hashed asset inventory; preserve public URLs and globals.
 - Add deterministic compiled-asset ZIP packaging/verification and a single-reservation go-versioning release writer.
