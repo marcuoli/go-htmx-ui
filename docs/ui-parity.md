@@ -121,7 +121,7 @@ by these checks. Rust's plain/boxed counterpart is independently qualified in
 [v0.4.0](https://github.com/marcuoli/rust-htmx-ui/releases/tag/v0.4.0), commit
 `e6345bedd4fc3f40059edc44a83e4165f94eb9c5`. Its owner records native/browser
 checks for both styles and 60 geometry combinations. This release includes the
-v0.3.1 header correction and is the current pattern baseline.
+v0.3.1 header correction and is the recorded appearance-pattern baseline.
 
 This contract establishes the appearance/status/default pattern, not complete
 historical API parity. Rust's existing Go numeric compact/unit formatting gap
@@ -143,7 +143,7 @@ the recorded browser/native checks require consumer qualification.
 
 ### Compiled assets and optional WebSocket extension (Go #41)
 
-Compared on 2026-12-01 against current public Rust v0.4.0,
+The initial comparison on 2026-12-01 used published Rust v0.4.0,
 `e6345bedd4fc3f40059edc44a83e4165f94eb9c5`: `src/assets.rs` explicitly
 includes assets but still includes authored runtime JavaScript. Go's
 `0.14.1+20261201.43` release source
@@ -154,15 +154,18 @@ remain compatible. Head/Page gain a default-false official HTMX 2.0.11 WebSocket
 extension (2.0.4); HTMX 4 plus that extension is rejected before output. Charts
 remain separately opt-in and reconcile after native `htmx:wsAfterMessage`.
 
-The Rust source counterpart is merged through
+The Rust counterpart is published as
+[v0.5.0](https://github.com/marcuoli/rust-htmx-ui/releases/tag/v0.5.0), commit
+`ec8d700ac84b7f2e7e114e7bbbb53e5999ccc3b0`, through release
+[PR #24](https://github.com/marcuoli/rust-htmx-ui/pull/24). The runtime port was
+initially integrated through
 [Rust PR #23](https://github.com/marcuoli/rust-htmx-ui/pull/23), commit
 `309a58c28aa11a8313af0abd52d05bf553b88b5b` (reviewed candidate
-`446b7d6b00ea6987d4bcbe7a3f3d74bf256deae9`). Its owner reports canonical and
-configured forge synchronization and completed temporary-source cleanup.
-This is a tested, merged **unreleased** source checkpoint: Rust v0.4.0 remains
-the published baseline above, and [Rust #22](https://github.com/marcuoli/rust-htmx-ui/issues/22)
-stays open for separate publication. No new Rust tag/release or consumer adoption
-is implied by this record.
+`446b7d6b00ea6987d4bcbe7a3f3d74bf256deae9`). The release's compiled assets are
+byte-identical to the qualified port. Rust v0.4.0 remains the pre-port baseline;
+[Rust #22](https://github.com/marcuoli/rust-htmx-ui/issues/22) records the final
+publication, Git-coordinate consumer check and cleanup receipts. Consumer
+application adoption is separate from library publication.
 
 Rust adds default-off `HeadOptions.websocket`, `head_with_options` and
 `page_with_options`; existing `head`/`page` preserve their behavior and charts
@@ -174,15 +177,23 @@ difference preserves each library's established runtime contract. Rust qualifies
 Alpine CSP 3.17.6; this Go release uses Alpine 3.17.5.
 
 The [Rust owner's qualification receipt](https://github.com/marcuoli/rust-htmx-ui/issues/22#issuecomment-7324038658)
-records 21 explicit compiled payload files, authored-runtime IIFEs without maps,
-and a locally verified deterministic ZIP (not a published artifact). Its native
+records 21 explicit compiled payload files and authored-runtime IIFEs without
+maps. The published `rust-htmx-ui-assets.zip` is 495,599 bytes, SHA-256
+`3484f9c6b2c8c965f1352900d4b37ddbad7a9c95d3b4a2e95a6453598f21f9e8`;
+the release includes `SHA256SUMS`. Rust's owner verifies downloads from both
+configured forges. Cargo source access uses the immutable `v0.5.0` Git tag;
+there is no crates.io publication or downloadable Cargo source archive in this
+release's distribution set. Its native
 Edge 158 probe covers 58 application/helper lexical bindings, true offline
 startup, open/send/reconnect, three batches of seven OOB targets with native
 tables, outside-socket-root ECharts updates/disposal and cleanup without external
 resources. The owner records 11 Rust tests, Clippy/fmt, clean npm audit, exact
 regeneration, nine packaging and six lifecycle cases, and independent full/delta
 reviews without blockers. These are attributed Rust-owner results for that exact
-source, not tests rerun by the Go owner or proof of published parity.
+source, not tests rerun by the Go owner. The Go owner independently checked the
+public tag/commit and compiled ZIP inventory/hash. This establishes the recorded
+compiled-assets/WebSocket pattern in the qualified configurations, rather than
+complete historical API or browser/platform parity.
 
 Go's browser proof uses a true offline
 start, native socket/send/reconnect, three batches of seven OOB targets including

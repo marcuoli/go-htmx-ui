@@ -38,8 +38,8 @@ HTMX 4 plus WebSocket is rejected before document output. See
 [actual compiled embedding and asset ZIP APIs](compiled-assets.md).
 
 The [Go/Rust parity record](ui-parity.md#compiled-assets-and-optional-websocket-extension-go-41)
-also documents Rust's tested, merged but unreleased source API and its private
-ESM runtime differences. Rust's published v0.4.0 does not include that port.
+also documents the published Rust v0.5.0 counterpart and its private ESM runtime
+and API differences. Rust v0.4.0 predates the compiled-assets/WebSocket port.
 
 Use unique IDs and associate Field.For with the control ID. Low-level Dialog needs a TitleID matching DialogHeader.TitleID and application-owned behavior. The new Modal convenience API supplies its labels and native open/close/focus behavior. Forms and modal shells do not submit, move or fetch content automatically. Tokens, capability checks and permissions stay in the application. See [modals, alerts and toasts](feedback.md) for complete defaults and examples.
 
