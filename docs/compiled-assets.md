@@ -2,7 +2,9 @@
 
 Authored first-party JavaScript lives under `web/src`, and stylesheet inputs
 under `web/styles`. Neither directory is embedded. The pinned esbuild 0.28.2
-compiler produces minified runtime snapshots with no source maps. Tailwind 4.3.5
+compiler produces minified IIFE runtime snapshots with no source maps. The
+outer closure also isolates compiler-generated helpers from application globals.
+Tailwind 4.3.5
 produces the minified stylesheet. Existing public filenames and globals are
 preserved; normal Go imports need no Node/compiler installation.
 

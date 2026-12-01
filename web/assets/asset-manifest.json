@@ -31,8 +31,8 @@
     {
       "name": "compiled.provenance.json",
       "kind": "provenance",
-      "size": 1702,
-      "sha256": "872cb1b2d6a9671144bf5860e2047df05097eb9897ff4b05faff411fbf7275a8"
+      "size": 1724,
+      "sha256": "31756b8fbc4306f189cdf6dc2dd6a6153cb0143021d6feafc26d2d66279f435c"
     },
     {
       "name": "echarts-d3.LICENSE.txt",
@@ -43,8 +43,8 @@
     {
       "name": "echarts-format.js",
       "kind": "compiled-javascript",
-      "size": 7513,
-      "sha256": "ab6050b5548f0ea977c116b45460dcaa5a3a8df4d9bc3da46ca4ed067b9c857a"
+      "size": 7524,
+      "sha256": "f71364ed275b621bfba27015154e47d62e1a68905275d1dfcd04e66cbc919f12"
     },
     {
       "name": "echarts.LICENSE.txt",
@@ -157,20 +157,20 @@
     {
       "name": "ui-feedback.js",
       "kind": "compiled-javascript",
-      "size": 7371,
-      "sha256": "bd91883192543b8ce8aa96771d004e45f3efa9be87c3bc99101c03da9883cf41"
+      "size": 7382,
+      "sha256": "1bf3b25e4581bde98e728c57f8480884413c37da65cf62b58e444a41cdf7d8ae"
     },
     {
       "name": "ui-htmx-charts.js",
       "kind": "compiled-javascript",
-      "size": 16248,
-      "sha256": "6c4065603260ab6a8efe296895a0d2658cc5dc5e51aabf81be907085d638516a"
+      "size": 16259,
+      "sha256": "31e0ece9f7bffd631bd6d12fae895a78844a34cf332f9e083806e6a6f4738fb5"
     },
     {
       "name": "ui-runtime.js",
       "kind": "compiled-javascript",
-      "size": 5807,
-      "sha256": "07b47631e8bbe370a8ffc691aa998fb0fbbca6c3ab2e93576264354950b54a07"
+      "size": 5818,
+      "sha256": "ea547adb95b87cf7f0ced8cdd10e2330593bc49bc06f256e97e55902c99ed8f9"
     },
     {
       "name": "ui.css",

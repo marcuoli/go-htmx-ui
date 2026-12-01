@@ -146,9 +146,10 @@ the recorded browser/native checks require consumer qualification.
 Compared on 2026-12-01 against current public Rust v0.4.0,
 `e6345bedd4fc3f40059edc44a83e4165f94eb9c5`: `src/assets.rs` explicitly
 includes assets but still includes authored runtime JavaScript. Go's
-`0.14.0+20261201.42` release source
+`0.14.1+20261201.43` release source
 moves originals outside embedding, compiles four runtimes with esbuild 0.28.2,
-and verifies a compiled-only allowlist/ZIP without maps. URLs and runtime globals
+and verifies a compiled-only allowlist/ZIP without maps. An outer IIFE contains
+compiler helpers, preserving application lexical bindings. URLs and runtime globals
 remain compatible. Head/Page gain a default-false official HTMX 2.0.11 WebSocket
 extension (2.0.4); HTMX 4 plus that extension is rejected before output. Charts
 remain separately opt-in and reconcile after native `htmx:wsAfterMessage`.
@@ -161,11 +162,14 @@ ECharts update/disposal is independently checked. Pinned HTMX 2 `htmx.remove()`
 does not emit subtree cleanup; see [WebSocket lifecycle](websocket.md).
 Final Go commit/release/check receipts belong in [Go #41](https://github.com/marcuoli/go-htmx-ui/issues/41).
 
-Go qualification uses Go 1.27.4 windows/amd64, CGO disabled, 134 Node contracts
+Go qualification uses Go 1.27.4 windows/amd64, CGO disabled, 135 Node contracts
 and native Edge with both HTMX selections: keyboard/SVG activation, accessible
 names, OS/System mode, reload/cross-tab/blocked storage, nested/dynamic roots,
 48 palette/mode/density/width cases per selection (360/480/768/1280px), 20px
 glyphs, reduced motion, native chart identity and modal/alert/toast interactions.
+The corrected compiled snapshots also load beside 52 application lexical bindings,
+with no compiler-generated globals; initial `0.14.0+20261201.42` did not isolate
+those helpers and is superseded for adoption by the patch release.
 The metric browser check adds 24 cases per selection. These results establish
 this Go configuration only; Rust's port and other browsers remain unqualified.
 

@@ -15,7 +15,9 @@ export function compileRuntimeAssets({webRoot,modules,output}) {
  const compiler=require(join(modules,'esbuild'));
  const locked=lock.packages['node_modules/esbuild'];
  if(compiler.version!==manifest.devDependencies.esbuild||compiler.version!==locked?.version||!locked.integrity||locked.resolved!==`https://registry.npmjs.org/esbuild/-/esbuild-${compiler.version}.tgz`)throw new Error('Use the exact locked official esbuild compiler.');
- const options={minify:true,keepNames:true,target:'es2020',legalComments:'none',sourcemap:false,charset:'utf8'};
+ // keepNames emits compiler helpers outside authored closures. Isolate the
+ // entire output so application lexical bindings cannot collide with them (#41).
+ const options={format:'iife',minify:true,keepNames:true,target:'es2020',legalComments:'none',sourcemap:false,charset:'utf8'};
  const records=[];
  for(const name of runtimeNames) {
   const input=readFileSync(join(webRoot,'src',name),'utf8').replaceAll('\r\n','\n');
