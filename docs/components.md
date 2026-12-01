@@ -24,12 +24,18 @@ All components are in package `ui`. Children are ordinary templ children slots. 
 | Badge / VersionLabel | children / versioning.Info validated by go-versioning |
 | StatusIndicator | StatusIndicatorProps: Label, Tone, Pulse, PulseStyle, Alpine, Class, LabelClass, Attributes, LabelAttributes; dot and text |
 | AuthStatus | AuthStatusProps: State, SignedInLabel, SignedOutLabel, UnknownLabel, Class, LabelClass, Attributes; explicit lock/text presentation |
-| Head / AssetHandler | HeadProps: AssetPrefix, Charts, Interactive, Frontend, HTMX, DisableAlpine, Nonce / shared assets at the app-selected local route |
+| Head / AssetHandler | HeadProps: AssetPrefix, Charts, Interactive, Frontend, HTMX, WebSocket, DisableAlpine, Nonce / shared assets at the app-selected local route |
 | Page / App | Complete document/assets or scoped appearance; PageProps / AppProps |
 | AppShell / ThemeSwitcher / AppearanceToggle | Optional shell / theme selector / reusable sun/moon appearance action |
 | Stack / Grid | Shared vertical spacing / responsive columns |
 | TextField / SelectField | Label, Hint, Error and typed Input/Select props; connected accessibility attributes |
 | LoadingState / EmptyState | Default state labels, custom text/classes and optional empty-state actions |
+
+`PageProps.WebSocket` and `HeadProps.WebSocket` opt into the official local
+HTMX 2 extension when frontend resources are enabled. Both default false;
+HTMX 4 plus WebSocket is rejected before document output. See
+[WebSocket integration](websocket.md) and the
+[actual compiled embedding and asset ZIP APIs](compiled-assets.md).
 
 Use unique IDs and associate Field.For with the control ID. Low-level Dialog needs a TitleID matching DialogHeader.TitleID and application-owned behavior. The new Modal convenience API supplies its labels and native open/close/focus behavior. Forms and modal shells do not submit, move or fetch content automatically. Tokens, capability checks and permissions stay in the application. See [modals, alerts and toasts](feedback.md) for complete defaults and examples.
 

@@ -141,6 +141,25 @@ the recorded browser/native checks require consumer qualification.
 
 ## Required change and release record
 
+### Compiled assets and optional WebSocket extension (Go #41)
+
+Compared on 2026-12-01 against current public Rust v0.4.0,
+`e6345bedd4fc3f40059edc44a83e4165f94eb9c5`: `src/assets.rs` explicitly
+includes assets but still includes authored runtime JavaScript. Go's candidate
+moves originals outside embedding, compiles four runtimes with esbuild 0.28.2,
+and verifies a compiled-only allowlist/ZIP without maps. URLs and runtime globals
+remain compatible. Head/Page gain a default-false official HTMX 2.0.11 WebSocket
+extension (2.0.4); HTMX 4 plus that extension is rejected before output. Charts
+remain separately opt-in and reconcile after native `htmx:wsAfterMessage`.
+
+The pending counterpart is [Rust #22](https://github.com/marcuoli/rust-htmx-ui/issues/22).
+That request is not released Rust parity. Go's browser proof uses a true offline
+start, native socket/send/reconnect, three batches of seven OOB targets including
+`thead`/`tbody`, ordered events and cleanup via an HTMX swap; optional native
+ECharts update/disposal is independently checked. Pinned HTMX 2 `htmx.remove()`
+does not emit subtree cleanup; see [WebSocket lifecycle](websocket.md).
+Final Go commit/release/check receipts belong in [Go #41](https://github.com/marcuoli/go-htmx-ui/issues/41).
+
 For every shared feature, pattern or default change:
 
 1. Compare the counterpart's current public API, implementation and exact release.

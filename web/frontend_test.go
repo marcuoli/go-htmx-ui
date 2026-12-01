@@ -1,6 +1,7 @@
 package web
 
 import (
+	"bytes"
 	"context"
 	"github.com/a-h/templ"
 	"github.com/marcuoli/go-htmx-ui/internal/testutil"
@@ -8,6 +9,40 @@ import (
 	"strings"
 	"testing"
 )
+
+func TestWebSocketFrontendIsExplicitAndCoreCompatible(t *testing.T) {
+	for _, version := range []HTMXVersion{0, HTMX2, 99} {
+		body := testutil.Render(t, Head(HeadProps{Frontend: true, WebSocket: true, HTMX: version, AssetPrefix: "/shared/", Nonce: "socket-nonce"}), "")
+		position := -1
+		for _, name := range []string{"htmx.min.js", "htmx-ws.min.js", "alpine.min.js"} {
+			next := strings.Index(body, `src="/shared/`+name+`"`)
+			if next <= position {
+				t.Fatal("WebSocket extension must load after its core and before Alpine", body)
+			}
+			position = next
+		}
+		if strings.Count(body, `nonce="socket-nonce"`) != 3 || strings.Contains(body, "echarts") {
+			t.Fatal("WebSocket requested unrelated scripts or lost nonces", body)
+		}
+	}
+	page := testutil.Render(t, Page(PageProps{WebSocket: true, DisableAlpine: true}), "")
+	if strings.Count(page, "htmx-ws.min.js") != 1 || strings.Contains(page, "alpine.min.js") || strings.Contains(page, "echarts") {
+		t.Fatal(page)
+	}
+	for _, component := range []templ.Component{Head(HeadProps{Frontend: true}), Page(PageProps{}), Head(HeadProps{WebSocket: true, HTMX: HTMX4}), Page(PageProps{WebSocket: true, HTMX: HTMX4, DisableFrontend: true})} {
+		body := testutil.Render(t, component, "")
+		if strings.Contains(body, "htmx-ws.min.js") {
+			t.Fatal("unrequested or disabled WebSocket extension", body)
+		}
+	}
+	for _, component := range []templ.Component{Head(HeadProps{Frontend: true, WebSocket: true, HTMX: HTMX4}), Page(PageProps{WebSocket: true, HTMX: HTMX4})} {
+		var output bytes.Buffer
+		err := component.Render(context.Background(), &output)
+		if err == nil || !strings.Contains(err.Error(), "HTMX 2") || output.Len() != 0 {
+			t.Fatal("incompatible extension must fail before output", err, output.String())
+		}
+	}
+}
 
 func TestSharedFrontendScriptSelectionOrderAndNonce(t *testing.T) {
 	for _, tc := range []struct {

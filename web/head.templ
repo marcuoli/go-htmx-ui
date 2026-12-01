@@ -4,6 +4,9 @@ package web
 // It uses external deferred scripts, leaves CSP policy to the application, and
 // does not insert a page shell, inline code, fonts or global routes.
 templ Head(props HeadProps) {
+	if props.Frontend {
+		{{ if err := webSocketError(props.HTMX, props.WebSocket); err != nil { return err } }}
+	}
 	<link rel="stylesheet" href={ templ.URL(assetURL(props.AssetPrefix, "ui.css")) }/>
 	if props.Interactive {
 		<script src={ templ.URL(assetURL(props.AssetPrefix, "ui-runtime.js")) } defer { headNonceAttributes(props.Nonce)... }></script>
@@ -22,6 +25,7 @@ templ Head(props HeadProps) {
 // Shared dependency loading stays here. Unmodified HTMX4's official Alpine
 // compatibility extension must run between the core and Alpine startup.
 templ frontendScripts(props HeadProps) {
+	{{ if err := webSocketError(props.HTMX, props.WebSocket); err != nil { return err } }}
 	if props.HTMX == HTMX4 {
 		<script src={ templ.URL(assetURL(props.AssetPrefix, "htmx4.min.js")) } defer { headNonceAttributes(props.Nonce)... }></script>
 		if !props.DisableAlpine {
@@ -29,6 +33,9 @@ templ frontendScripts(props HeadProps) {
 		}
 	} else {
 		<script src={ templ.URL(assetURL(props.AssetPrefix, "htmx.min.js")) } defer { headNonceAttributes(props.Nonce)... }></script>
+		if props.WebSocket {
+			<script src={ templ.URL(assetURL(props.AssetPrefix, "htmx-ws.min.js")) } defer { headNonceAttributes(props.Nonce)... }></script>
+		}
 	}
 	if !props.DisableAlpine {
 		<script src={ templ.URL(assetURL(props.AssetPrefix, "alpine.min.js")) } defer { headNonceAttributes(props.Nonce)... }></script>

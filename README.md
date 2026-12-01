@@ -39,7 +39,19 @@ HTML into an existing page. Render `Head` once, outside HTMX/SSE fragments.
 deferred scripts. JavaScript-only applications can still serve `Assets()` and
 list the stylesheet/scripts explicitly as documented in the chart guide.
 
-Choose any asset URL prefix. The library has no router, authentication, database, CDN, font or network transport dependency. Assets include the unmodified official Apache ECharts 6.1.0 full bundle and its required third-party notices.
+Choose any asset URL prefix. The library registers no application router,
+authentication, database, CDN or font. Assets include the unmodified official
+Apache ECharts 6.1.0 full bundle and its required third-party notices.
+
+For native HTMX 2 WebSockets, set `WebSocket: true` on `PageProps` or on a
+frontend-enabled `HeadProps`. The official local extension is opt-in; charts
+remain independently opt-in. HTMX 4 plus WebSocket returns a rendering error.
+See [WebSocket lifecycle and OOB updates](docs/websocket.md).
+
+All browser embedding is an explicit compiled-only inventory. Authored runtimes
+live outside the embed; source maps and original CSS/JS are excluded. Package or
+verify a source-free asset ZIP with `go-htmx-ui assets`; see
+[compiled assets and official distribution](docs/compiled-assets.md).
 
 ## Components
 
@@ -111,7 +123,7 @@ argument. `-htmx4` explicitly selects the shared HTMX 4 core and official Alpine
 compatibility extension; the default remains HTMX 2. App-specific request, CSP,
 streaming and major-version migration checks stay with the app owner.
 
-Release and application metadata use [go-versioning 0.3.1+20261106.13](https://github.com/marcuoli/go-versioning/releases/tag/v0.3.1%2B20261106.13). Use the full release tag from the installation command above. Pass the consuming application's own validated build information to `ui.VersionLabel`; the component never probes Git, the working directory or the UI dependency's version. An unversioned example correctly displays `0.0.0+unknown`. See the [shared canonical-main contract](docs/build-metadata.md#canonical-version-placement-and-shared-validation). Location is N/A for this source-only library; it creates no unused operational files or authority.
+Release and application metadata use [go-versioning 0.3.1+20261106.13](https://github.com/marcuoli/go-versioning/releases/tag/v0.3.1%2B20261106.13). Use the full release tag from the installation command above. Pass the consuming application's own validated build information to `ui.VersionLabel`; the component never probes Git, the working directory or the UI dependency's version. An unversioned example correctly displays `0.0.0+unknown`. See the [shared canonical-main contract](docs/build-metadata.md#canonical-version-placement-and-shared-validation). Component imports never allocate counters; the explicit compiled-asset release writer owns its production reservation.
 
 ## Repository layout
 
@@ -131,7 +143,8 @@ go-htmx-ui/
 ├── metric/             # Exact compact numeric label formatting
 ├── web/
 │   ├── *.go, *.templ   # Asset embedding, HTTP handler and page-head component
-│   ├── assets/        # Embedded CSS, JavaScript and license notices
+│   ├── assets/        # Explicit compiled snapshots, inventory and notices
+│   ├── src/           # Authored JavaScript, excluded from Go embedding
 │   ├── styles/        # Canonical Tailwind sources
 │   ├── scripts/       # Frontend build tooling
 │   ├── tests/         # JavaScript contract tests

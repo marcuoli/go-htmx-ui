@@ -1,6 +1,10 @@
 package web
 
-import "github.com/a-h/templ"
+import (
+	"errors"
+
+	"github.com/a-h/templ"
+)
 
 // HTMXVersion selects a shared official runtime. Zero/unknown values retain
 // HTMX2 compatibility; a major-version migration requires explicit HTMX4.
@@ -26,7 +30,17 @@ type HeadProps struct {
 	Frontend      bool
 	HTMX          HTMXVersion
 	DisableAlpine bool
-	Nonce         string
+	// WebSocket loads the official HTMX2 extension only when Frontend is enabled.
+	// HTMX4 has a different extension API; that combination returns a render error.
+	WebSocket bool
+	Nonce     string
+}
+
+func webSocketError(version HTMXVersion, enabled bool) error {
+	if enabled && version == HTMX4 {
+		return errors.New("the WebSocket extension requires HTMX 2; HTMX 4 is not compatible")
+	}
+	return nil
 }
 
 func headNonceAttributes(nonce string) templ.Attributes {

@@ -1,0 +1,50 @@
+{
+  "compiler": {
+    "package": "esbuild",
+    "version": "0.28.2",
+    "source": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz",
+    "integrity": "sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA==",
+    "license": {
+      "source": "esbuild/LICENSE.md",
+      "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681"
+    }
+  },
+  "options": {
+    "minify": true,
+    "keepNames": true,
+    "target": "es2020",
+    "legalComments": "none",
+    "sourcemap": false,
+    "charset": "utf8"
+  },
+  "files": [
+    {
+      "name": "echarts-format.js",
+      "source": "src/echarts-format.js",
+      "sourceSHA256": "6a4f462c756794218d675a154fee1cca1b8c8ec6345c37e1811dc12a819a3430",
+      "sha256": "ab6050b5548f0ea977c116b45460dcaa5a3a8df4d9bc3da46ca4ed067b9c857a",
+      "size": 7513
+    },
+    {
+      "name": "ui-htmx-charts.js",
+      "source": "src/ui-htmx-charts.js",
+      "sourceSHA256": "9b14b36508a2d0afe7c0ee003a2a56e34a14813f6e3acd3813d2d377818b08a2",
+      "sha256": "6c4065603260ab6a8efe296895a0d2658cc5dc5e51aabf81be907085d638516a",
+      "size": 16248
+    },
+    {
+      "name": "ui-runtime.js",
+      "source": "src/ui-runtime.js",
+      "sourceSHA256": "eb1ca9fb7e5fe4318991bab4bc120b0b0cb8488492e296324afc0fe5f9bc07dc",
+      "sha256": "07b47631e8bbe370a8ffc691aa998fb0fbbca6c3ab2e93576264354950b54a07",
+      "size": 5807
+    },
+    {
+      "name": "ui-feedback.js",
+      "source": "src/ui-feedback.js",
+      "sourceSHA256": "0126fc501eb19a01e98f5a8bfe4d269c76c74de9ea5be37233074723928045db",
+      "sha256": "bd91883192543b8ce8aa96771d004e45f3efa9be87c3bc99101c03da9883cf41",
+      "size": 7371
+    }
+  ]
+}

@@ -14,10 +14,12 @@ type PageProps struct {
 	Title, Lang, AssetPrefix, Nonce string
 	Charts                          bool
 	HTMX                            HTMXVersion
-	DisableFrontend, DisableAlpine  bool
-	DisableToasts                   bool
-	App                             layout.AppProps
-	ExtraHead                       templ.Component
+	// WebSocket opts into the official HTMX2 extension; DisableFrontend wins.
+	WebSocket                      bool
+	DisableFrontend, DisableAlpine bool
+	DisableToasts                  bool
+	App                            layout.AppProps
+	ExtraHead                      templ.Component
 }
 
 func pageTitle(p PageProps) string {
