@@ -3,6 +3,9 @@ async (page) => {
  const origin=new URL(page.url()).origin, errors=[],external=[];
  const check=(value,message)=>{if(!value)throw new Error(message);};
  page.on('pageerror',error=>errors.push(error.message));
+ // Classic application scripts may own lexical names that a minifier chooses
+ // for helpers. Library snapshots must load alongside all these bindings.
+ await page.addInitScript('const '+[...'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((name,index)=>name+'='+index).join(',')+';');
  await page.route('**/*',async route=>{
   if(new URL(route.request().url()).origin!==origin){external.push(route.request().url());await route.abort();}
   else await route.continue();

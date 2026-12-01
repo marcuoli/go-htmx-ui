@@ -5,11 +5,26 @@ import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import vm from 'node:vm';
 import {compileRuntimeAssets,runtimeNames,assetInventory} from '../scripts/compile-runtime.mjs';
 
 const webRoot=fileURLToPath(new URL('../',import.meta.url));
 const modules=process.env.GO_HTMX_UI_NODE_MODULES||join(webRoot,'node_modules');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+
+test('compiled runtimes coexist with application lexical bindings and expose no helper globals',()=>{
+ const context=vm.createContext({window:{addEventListener(){},matchMedia:()=>({matches:false,addEventListener(){}})},document:{readyState:'loading',addEventListener(){}}});
+ const globals=Reflect.ownKeys(context);
+ const names=[...'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+ vm.runInContext('const '+names.map((name,index)=>name+'='+index).join(',')+';',context);
+ for(const name of runtimeNames) {
+  assert.doesNotThrow(()=>vm.runInContext(readFileSync(join(webRoot,'assets',name),'utf8'),context,{filename:name}));
+ }
+ assert.deepEqual(Reflect.ownKeys(context),globals,'compiler helpers escaped into global scope');
+ assert.deepEqual(Array.from(vm.runInContext('['+names.join(',')+']',context)),names.map((_,index)=>index));
+ assert.equal(context.window.GoHTMXUI.echartsFormat.compile({unit:'count'})(0),'0');
+ for(const [namespace,method] of [['ui','setAppearance'],['feedback','openModal'],['echarts','render']])assert.equal(typeof context.window.GoHTMXUI[namespace][method],'function');
+});
 
 test('embedded authored runtimes reproduce the pinned compiler output without source or maps',()=>{
  const output=mkdtempSync(join(tmpdir(),'go-htmx-ui-compile-test-'));
