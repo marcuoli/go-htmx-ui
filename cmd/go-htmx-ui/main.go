@@ -1,17 +1,20 @@
-// Command go-htmx-ui builds app CSS with the module's pinned official compiler.
+// Command go-htmx-ui builds app CSS and packages reviewed compiled UI assets.
 package main
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
-	"github.com/marcuoli/go-htmx-ui/internal/frontendbuild"
 	"io"
 	"os"
 	"os/signal"
 	"syscall"
 	"time"
+
+	"github.com/marcuoli/go-htmx-ui/internal/frontendbuild"
+	versioning "github.com/marcuoli/go-versioning"
 )
 
 func main() {
@@ -23,8 +26,25 @@ func main() {
 	}
 }
 func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
+	if len(args) > 0 && args[0] == "version" {
+		info, err := versioning.CurrentBuild()
+		if err != nil {
+			return err
+		}
+		if len(args) == 2 && args[1] == "--json" {
+			return json.NewEncoder(stdout).Encode(info)
+		}
+		if len(args) != 1 {
+			return errors.New("usage: go-htmx-ui version [--json]")
+		}
+		_, err = fmt.Fprintln(stdout, info.Version)
+		return err
+	}
+	if len(args) > 0 && args[0] == "assets" {
+		return runAssets(ctx, args[1:], stdout, stderr)
+	}
 	if len(args) == 0 || args[0] != "css" {
-		return errors.New("usage: go-htmx-ui css --input FILE --output FILE --cache-dir ABSOLUTE_DIRECTORY [--source DIRECTORY] [--minify=false] [--musl]")
+		return errors.New("usage: go-htmx-ui css --input FILE --output FILE --cache-dir ABSOLUTE_DIRECTORY [--source DIRECTORY] [--minify=false] [--musl]; or assets --output ABSOLUTE_ZIP / --verify ABSOLUTE_ZIP")
 	}
 	flags := flag.NewFlagSet("go-htmx-ui css", flag.ContinueOnError)
 	flags.SetOutput(stderr)

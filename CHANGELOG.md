@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.14.0+20261201.42
+
+- Embed explicit compiled-only runtime snapshots with reproducible esbuild provenance, legal notices and a hashed asset inventory; preserve public URLs and globals.
+- Add deterministic compiled-asset ZIP packaging/verification and a single-reservation go-versioning release writer.
+- Add opt-in local official HTMX 2 WebSocket support; preserve disabled/default and opt-in HTMX 4 behavior with an explicit incompatible-combination error.
+- Reconcile opted-in native charts after WebSocket OOB updates; qualify real offline startup, send/reconnect, seven OOB targets, native tables and chart/socket cleanup.
+
 ## 0.13.2+20261117.39
 
 - Update templ runtime/CLI to v0.3.1118 and regenerate every template; stable parse v0.0.42 removes the previous generator compatibility hold.

@@ -14,7 +14,8 @@ export function copyFrontendAssets({webRoot,modules,output}) {
   {directory:'alpinejs',files:{'alpine.min.js':'dist/cdn.min.js'}},
   {directory:'@vue/reactivity',transitive:true,files:{'alpine-vue-reactivity.LICENSE.txt':'LICENSE'}},
   {directory:'@vue/shared',transitive:true,files:{'alpine-vue-shared.LICENSE.txt':'LICENSE'}},
-  {directory:'tailwindcss',build:true,files:{'tailwindcss.LICENSE.txt':'LICENSE'}}
+  {directory:'tailwindcss',build:true,files:{'tailwindcss.LICENSE.txt':'LICENSE'}},
+  {directory:'htmx-ext-ws',files:{'htmx-ws.min.js':'dist/ws.min.js','htmx-ws.LICENSE.txt':'LICENSE'}}
  ];
  const files=[],packages=[];
  for(const definition of definitions) {

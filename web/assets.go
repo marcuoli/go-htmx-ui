@@ -1,15 +1,11 @@
 package web
 
 import (
-	"embed"
 	"io/fs"
 	"net/http"
 	"net/url"
 	"path"
 )
-
-//go:embed assets/*
-var embeddedAssets embed.FS
 
 // Assets serves compiled Tailwind CSS, official HTMX2/4 and Alpine runtimes,
 // their compatibility scripts/notices/provenance, shared UI behavior, and the official

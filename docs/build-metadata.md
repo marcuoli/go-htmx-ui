@@ -1,6 +1,7 @@
 # Version and build metadata
 
-go-htmx-ui is a source-only component library. Components accept application
+go-htmx-ui is a source-distributed component library with an optional compiled-asset
+release package. Components accept application
 metadata; they do not allocate build numbers, read a counter store or inspect
 the application's working directory. `VersionLabel(info)` validates the supplied
 `versioning.Info` and preserves its full `CORE+YYYYMMDD.PR` version. Applications
@@ -11,15 +12,15 @@ The official shared dependency/tool release is
 source `4c3c478eb8271ef67c594655c3207334c85efde9`. Go records its coordinate as
 `v0.3.2-0.20261106100520-4c3c478eb827`. Use the pinned `go tool go-versioning`
 commands and the shared [canonical-main contract](https://github.com/marcuoli/go-versioning/blob/v0.3.1%2B20261106.13/docs/counter-location.md).
-This library uses only read-only metadata and version maintenance; it does not
-create a counter merely to exercise the contract.
+Components use read-only metadata; they never create a counter merely to
+exercise the contract. The explicit asset release writer below owns its build.
 
 ## Current build boundary
 
 `examples/showcase` reads `versioning.CurrentBuild()`. Builders can inject the
 shared `Info.LinkerFlags()` output for supplied validation metadata. A production
-reservation requires the shared validation and allocation described below; no
-production writer is enabled here. The example no longer uses private `main.version`,
+reservation requires the shared validation and allocation described below. The
+example no longer uses private `main.version`,
 `main.commit` or `main.buildTime` linker variables. Its startup log records the
 validated metadata, and its footer displays the full application identity.
 Without injection, the overall build number remains zero/unknown and actual
@@ -31,11 +32,17 @@ temporary CI/showcase verification executables are non-allocating validation.
 Version inspection, tag creation and the hosting service's automatic source
 archives also do not reserve a build number. The source-distributed CSS helper downloads a verified upstream compiler and produces
 application CSS within the consuming app's build transaction; that app retains its
-production identity/reservation. This repository publishes no helper binaries and has no
-owned executable/package/archive production entry point, published binary assets
-or live project counter authority. Do not create an unused authority or independent
-CI stores for those validation jobs. Ordinary users importing this module never
-allocate a library counter.
+production identity/reservation. Ordinary users importing this module never
+allocate a library counter. Do not create independent CI authorities for validation.
+
+Starting with issue #41, `scripts/Build-AssetBundleRelease.ps1` is the explicit
+owned production entry point for a compiled browser-asset ZIP. After verified
+main integration it checks the canonical authority, reserves once through the
+pinned shared CLI, compiles the packaging tool with shared linker flags, and
+verifies the tool's `version --json` against the reservation. Only its inspected
+ZIP, build metadata and checksum are public distribution outputs. See
+[compiled-assets.md](compiled-assets.md). The tool's ordinary `assets` and
+`version` commands are read-only with respect to counters.
 
 ## History investigation and future production builds
 
@@ -57,11 +64,12 @@ store or independently writable CI/cloud-sync copy is not the designated main.
 Journal, lock, baseline, issuance and receipt storage stay on the same allocation
 host/store. Exact machine paths belong in private operational evidence.
 
-This library has no live authority or production-artifact writer, so its canonical
-operational paths are intentionally absent. Location/status/relocation is **N/A**,
-not a missing-file failure. Do not initialize a counter, create a placeholder or
-fabricate an ownership file for this source-only category. Existing source releases,
-validation jobs and read-only runtime metadata need no relocation. The shared
+Before the first compiled-asset release this library had no live authority;
+location/status/relocation was N/A. Existing source releases,
+validation jobs and read-only runtime metadata need no relocation. The new writer
+requires explicit first-party initialization after a fresh history/state review,
+using the one-time policy below; it never auto-seeds or manufactures a placeholder.
+The shared
 `Repository.CheckCounterFiles` can verify the untracked/ignored Git policy without
 allocating or creating either file.
 
@@ -75,7 +83,7 @@ A missing main file is expected before relocation: the shared operation creates
 it at the preserved current number, without a placeholder, seed or allocation.
 Keep retired evidence. Do not hand-move/edit/reset/reseed state or copy a journal.
 
-A future owned production-artifact entry point must recheck canonical history,
+The compiled-asset production entry point must recheck canonical history,
 existing state and every cooperating builder. Use stable application ID
 `go-htmx-ui` and one supported authority whose writers reach the same permanent
 canonical files and journal. All writers use shared `counter-check` / `CheckLocation`

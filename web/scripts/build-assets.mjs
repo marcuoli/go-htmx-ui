@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {themeCSS} from './theme-css.mjs';
 import {copyFrontendAssets} from './frontend-assets.mjs';
+import {compileRuntimeAssets,assetInventory,embedSource} from './compile-runtime.mjs';
 
 const webRoot=fileURLToPath(new URL('../',import.meta.url));
 const modules=process.env.GO_HTMX_UI_NODE_MODULES?resolve(process.env.GO_HTMX_UI_NODE_MODULES):join(webRoot,'node_modules');
@@ -50,7 +51,14 @@ try {
  }
  writeFileSync(join(output,'echarts.provenance.json'),JSON.stringify({package:'echarts',version:echarts.version,source:locked.resolved,integrity:locked.integrity,distribution:'dist/echarts.min.js',sha256:hashes},null,2)+'\n');
  const frontendFiles=copyFrontendAssets({webRoot,modules,output});
- if(promote)for(const name of ['ui.css',...Object.keys(files),'echarts.provenance.json',...frontendFiles])copyFileSync(join(output,name),join(webRoot,'assets',name));
+ const runtimeFiles=compileRuntimeAssets({webRoot,modules,output});
+ const names=['ui.css',...Object.keys(files),'echarts.provenance.json',...frontendFiles,...runtimeFiles];
+ writeFileSync(join(output,'asset-manifest.json'),JSON.stringify(assetInventory(output,names),null,2)+'\n');
+ names.push('asset-manifest.json');
+ if(promote) {
+  for(const name of names)copyFileSync(join(output,name),join(webRoot,'assets',name));
+  writeFileSync(join(webRoot,'embedded_assets.go'),embedSource(names));
+ }
  process.stdout.write(`ECharts ${echarts.version}: ${readFileSync(join(output,'echarts.min.js')).length} bytes; official assets/notices verified\n`);
 } finally {
  rmSync(scratch,{recursive:true,force:true});

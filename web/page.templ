@@ -4,6 +4,9 @@ import "github.com/marcuoli/go-htmx-ui/components/layout"
 import "github.com/marcuoli/go-htmx-ui/components/feedback"
 
 templ Page(props PageProps) {
+ if !props.DisableFrontend {
+  {{ if err := webSocketError(props.HTMX, props.WebSocket); err != nil { return err } }}
+ }
  <!DOCTYPE html>
  <html lang={ pageLanguage(props) }>
   <head>
@@ -15,7 +18,7 @@ templ Page(props PageProps) {
     @props.ExtraHead
    }
    if !props.DisableFrontend {
-    @frontendScripts(HeadProps{AssetPrefix:props.AssetPrefix,HTMX:props.HTMX,DisableAlpine:props.DisableAlpine,Nonce:props.Nonce})
+    @frontendScripts(HeadProps{AssetPrefix:props.AssetPrefix,HTMX:props.HTMX,DisableAlpine:props.DisableAlpine,WebSocket:props.WebSocket,Nonce:props.Nonce})
    }
   </head>
   <body class="ghtui-document">

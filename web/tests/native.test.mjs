@@ -3,6 +3,17 @@ import assert from 'node:assert/strict';
 import {fixture,base} from './native-fixture.mjs';
 const plain=v=>JSON.parse(JSON.stringify(v));
 
+test('WebSocket OOB completion updates native chart hosts through the shared lifecycle',()=>{
+ const f=fixture();
+ const first=f.instances[0];
+ const option=base();option.series[0].data=[4,0,null];
+ f.host.dataset.uiEcharts=JSON.stringify(option);
+ f.events['htmx:wsAfterMessage']();
+ assert.equal(f.instances.length,1);
+ assert.deepEqual(plain(first.option.series[0].data),[4,0,null]);
+ f.cleanup();
+});
+
 test('scoped theme palettes update the existing chart while explicit native colors win',()=>{
  const f=fixture({tokens:{'--ghtui-chart-1':'#123456','--ghtui-chart-2':'#654321'}});
  assert.equal(f.instances[0].option.color[0],'#123456');assert.equal(f.instances[0].option.color[1],'#654321');

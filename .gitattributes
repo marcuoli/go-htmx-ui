@@ -1,5 +1,7 @@
 # Templ embeds literal style/script newlines; keep generation platform independent.
 *.templ text eol=lf
+# Generated inventory hashes cover exact bytes on every checkout platform.
+web/assets/* -text
 # Preserve copied upstream bytes, including original notice line endings.
 web/assets/echarts.min.js -text
 web/assets/*.LICENSE.txt -text
