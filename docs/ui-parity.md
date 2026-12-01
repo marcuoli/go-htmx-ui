@@ -163,9 +163,10 @@ initially integrated through
 `309a58c28aa11a8313af0abd52d05bf553b88b5b` (reviewed candidate
 `446b7d6b00ea6987d4bcbe7a3f3d74bf256deae9`). The release's compiled assets are
 byte-identical to the qualified port. Rust v0.4.0 remains the pre-port baseline;
-[Rust #22](https://github.com/marcuoli/rust-htmx-ui/issues/22) records the final
-publication, Git-coordinate consumer check and cleanup receipts. Consumer
-application adoption is separate from library publication.
+the [completed Rust v0.5.0 release receipt](https://github.com/marcuoli/rust-htmx-ui/issues/22#issuecomment-7325637785)
+records publication, the published Git-coordinate consumer check and final
+post-release source cleanup. Consumer application adoption is separate from
+library publication.
 
 Rust adds default-off `HeadOptions.websocket`, `head_with_options` and
 `page_with_options`; existing `head`/`page` preserve their behavior and charts
@@ -176,12 +177,15 @@ HTMX 2 core and retains explicit HTMX 4 selection. This intentional resource/API
 difference preserves each library's established runtime contract. Rust qualifies
 Alpine CSP 3.17.6; this Go release uses Alpine 3.17.5.
 
-The [Rust owner's qualification receipt](https://github.com/marcuoli/rust-htmx-ui/issues/22#issuecomment-7324038658)
+The [Rust owner's source-qualification receipt](https://github.com/marcuoli/rust-htmx-ui/issues/22#issuecomment-7324038658)
 records 21 explicit compiled payload files and authored-runtime IIFEs without
 maps. The published `rust-htmx-ui-assets.zip` is 495,599 bytes, SHA-256
 `3484f9c6b2c8c965f1352900d4b37ddbad7a9c95d3b4a2e95a6453598f21f9e8`;
-the release includes `SHA256SUMS`. Rust's owner verifies downloads from both
-configured forges. Cargo source access uses the immutable `v0.5.0` Git tag;
+the release includes `SHA256SUMS`. The
+[final release receipt](https://github.com/marcuoli/rust-htmx-ui/issues/22#issuecomment-7325637785)
+records separate post-publication downloads from GitHub and Gitea, matching
+lengths/SHA-256 values and each downloaded ZIP's 21-file payload inspection.
+Cargo source access uses the immutable `v0.5.0` Git tag;
 there is no crates.io publication or downloadable Cargo source archive in this
 release's distribution set. Its native
 Edge 158 probe covers 58 application/helper lexical bindings, true offline
