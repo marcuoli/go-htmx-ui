@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.14.1+20261201.43
 
 - Isolate esbuild-generated runtime helpers in an outer IIFE to preserve application lexical bindings; add a regression loading all compiled runtimes beside application globals.
 
