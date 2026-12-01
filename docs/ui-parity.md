@@ -154,8 +154,37 @@ remain compatible. Head/Page gain a default-false official HTMX 2.0.11 WebSocket
 extension (2.0.4); HTMX 4 plus that extension is rejected before output. Charts
 remain separately opt-in and reconcile after native `htmx:wsAfterMessage`.
 
-The pending counterpart is [Rust #22](https://github.com/marcuoli/rust-htmx-ui/issues/22).
-That request is not released Rust parity. Go's browser proof uses a true offline
+The Rust source counterpart is merged through
+[Rust PR #23](https://github.com/marcuoli/rust-htmx-ui/pull/23), commit
+`309a58c28aa11a8313af0abd52d05bf553b88b5b` (reviewed candidate
+`446b7d6b00ea6987d4bcbe7a3f3d74bf256deae9`). Its owner reports canonical and
+configured forge synchronization and completed temporary-source cleanup.
+This is a tested, merged **unreleased** source checkpoint: Rust v0.4.0 remains
+the published baseline above, and [Rust #22](https://github.com/marcuoli/rust-htmx-ui/issues/22)
+stays open for separate publication. No new Rust tag/release or consumer adoption
+is implied by this record.
+
+Rust adds default-off `HeadOptions.websocket`, `head_with_options` and
+`page_with_options`; existing `head`/`page` preserve their behavior and charts
+remain independently opt-in. Its official WS 2.0.4 ESM extension shares the
+private HTMX 2.0.11 singleton in alternative `ui-core-ws.js`; raw HTMX/Alpine
+globals remain absent. Go instead loads the official extension after its public
+HTMX 2 core and retains explicit HTMX 4 selection. This intentional resource/API
+difference preserves each library's established runtime contract. Rust qualifies
+Alpine CSP 3.17.6; this Go release uses Alpine 3.17.5.
+
+The [Rust owner's qualification receipt](https://github.com/marcuoli/rust-htmx-ui/issues/22#issuecomment-7324038658)
+records 21 explicit compiled payload files, authored-runtime IIFEs without maps,
+and a locally verified deterministic ZIP (not a published artifact). Its native
+Edge 158 probe covers 58 application/helper lexical bindings, true offline
+startup, open/send/reconnect, three batches of seven OOB targets with native
+tables, outside-socket-root ECharts updates/disposal and cleanup without external
+resources. The owner records 11 Rust tests, Clippy/fmt, clean npm audit, exact
+regeneration, nine packaging and six lifecycle cases, and independent full/delta
+reviews without blockers. These are attributed Rust-owner results for that exact
+source, not tests rerun by the Go owner or proof of published parity.
+
+Go's browser proof uses a true offline
 start, native socket/send/reconnect, three batches of seven OOB targets including
 `thead`/`tbody`, ordered events and cleanup via an HTMX swap; optional native
 ECharts update/disposal is independently checked. Pinned HTMX 2 `htmx.remove()`
@@ -171,7 +200,8 @@ The corrected compiled snapshots also load beside 52 application lexical binding
 with no compiler-generated globals; initial `0.14.0+20261201.42` did not isolate
 those helpers and is superseded for adoption by the patch release.
 The metric browser check adds 24 cases per selection. These results establish
-this Go configuration only; Rust's port and other browsers remain unqualified.
+this Go configuration only; Rust's source qualification is separately attributed
+above, and other browsers remain unqualified.
 
 For every shared feature, pattern or default change:
 
