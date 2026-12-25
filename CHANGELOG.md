@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Compile standalone app JavaScript with `js --input FILE --output FILE` and the official esbuild Go API. Go 1.27.5 is required for standard-library security fixes.
+
 ## 0.14.1+20261201.43
 
 - Isolate esbuild-generated runtime helpers in an outer IIFE to preserve application lexical bindings; add a regression loading all compiled runtimes beside application globals.

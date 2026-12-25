@@ -1,4 +1,4 @@
-// Command go-htmx-ui builds app CSS and packages reviewed compiled UI assets.
+// Command go-htmx-ui builds app CSS and JavaScript and packages reviewed compiled UI assets.
 package main
 
 import (
@@ -40,11 +40,14 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 		_, err = fmt.Fprintln(stdout, info.Version)
 		return err
 	}
+	if len(args) > 0 && args[0] == "js" {
+		return runJS(ctx, args[1:], stderr)
+	}
 	if len(args) > 0 && args[0] == "assets" {
 		return runAssets(ctx, args[1:], stdout, stderr)
 	}
 	if len(args) == 0 || args[0] != "css" {
-		return errors.New("usage: go-htmx-ui css --input FILE --output FILE --cache-dir ABSOLUTE_DIRECTORY [--source DIRECTORY] [--minify=false] [--musl]; or assets --output ABSOLUTE_ZIP / --verify ABSOLUTE_ZIP")
+		return errors.New("usage: go-htmx-ui css --input FILE --output FILE --cache-dir ABSOLUTE_DIRECTORY [--source DIRECTORY] [--minify=false] [--musl]; js --input FILE --output FILE; version [--json]; or assets --output ABSOLUTE_ZIP / --verify ABSOLUTE_ZIP")
 	}
 	flags := flag.NewFlagSet("go-htmx-ui css", flag.ContinueOnError)
 	flags.SetOutput(stderr)

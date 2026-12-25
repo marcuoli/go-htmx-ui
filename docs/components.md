@@ -269,3 +269,5 @@ information in `WidgetData`; ECharts graphics alone are not a data table.
 4. Use native ECharts options and explicit format bindings; preserve host nodes
    and engine-owned children during live patches. Call update/render or destroy.
 5. Keep tables in go-htmx-table, and transport/history/business rules in the app.
+
+For app-owned browser behavior, [compile standalone scripts](../README.md#compile-application-javascript) before embedding them. Shared UI runtimes already ship compiled.
