@@ -1,10 +1,11 @@
 module github.com/marcuoli/go-htmx-ui
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/a-h/templ v0.3.1118
 	github.com/coder/websocket v1.8.15
+	github.com/evanw/esbuild v0.28.2
 	github.com/marcuoli/go-htmx-table v0.2.2-0.20261117150223-61157d2ef968
 	github.com/marcuoli/go-versioning v0.3.2-0.20261106100520-4c3c478eb827
 )

@@ -241,3 +241,7 @@ For every shared feature, pattern or default change:
 
 Documentation-only policy changes need no otherwise unchanged runtime release.
 Existing releases retain their original contents and qualification.
+
+## Application JavaScript builds
+
+[Go #49](https://github.com/marcuoli/go-htmx-ui/issues/49) adds the standalone `js` command with LF output, ES2020 IIFE isolation and explicit globals. Rust v0.5.0 (`ec8d700`) builds its own assets internally. The equivalent app command is tracked separately in [Rust #25](https://github.com/marcuoli/rust-htmx-ui/issues/25). No released CLI parity is assumed.

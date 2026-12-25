@@ -181,17 +181,17 @@ v0.6.0 chart API migration is documented separately in the migration guide.
 
 ## Compatibility
 
-Requires **Go 1.27.4 and templ v0.3.1118**, with matching generated sources and
+Requires **Go 1.27.5 and templ v0.3.1118**, with matching generated sources and
 published `go-htmx-table 0.2.1+20261117.26`. Upgrade the runtime and regenerate consuming
 applications together; older generated caller templates may reference APIs
 removed by templ v0.3.1100. The earlier v0.6.0 release remains unchanged.
 
-**Module/build requirement:** Go 1.27.4, as declared in `go.mod` and selected by CI.
-**Source compatibility:** verified with the exact Go 1.27.3 compiler on
+**Module/build requirement:** Go 1.27.5, as declared in `go.mod` and selected by CI.
+**Historical v0.14.1 source compatibility:** verified with the exact Go 1.27.3 compiler on
 Windows/amd64 with CGO disabled. An isolated source snapshot changed only the
 root `go` directive; tests, stdversion vet, module verification, showcase/CSS CLI
 builds and templ generation passed with `GOTOOLCHAIN=local`. The unchanged
-published module still requires Go 1.27.4.
+v0.14.1 module requires Go 1.27.4.
 
 Mingo v0.18.0 (`-deps all -tests -v .`) reports a Go 1.27 minor-version candidate.
 Go 1.27.2 cannot resolve the selected table dependency, which declares Go 1.27.3,
@@ -317,3 +317,20 @@ URL in v0.6.0. Consumer upgrades/deployments are separate.
 
 The library owns presentation and lifecycle. Applications retain collection,
 transport/authentication, history, preferences, aggregation and business logic.
+
+## Compile application JavaScript
+
+From an app that pins this module, run the following once per standalone browser script.
+
+```sh
+go run github.com/marcuoli/go-htmx-ui/cmd/go-htmx-ui js --input src/app.js --output public/app.min.js
+```
+
+The CLI uses the Go API of esbuild v0.28.2 without Node or npm. It normalizes
+CRLF to LF, minifies for ES2020, preserves function names and recognized legal
+comments, and emits one isolated IIFE without source maps. Expose public hooks
+explicitly with `globalThis.myApp = ...`. Use self-contained scripts only.
+Static imports fail and dynamic runtime loading is outside this command's scope.
+Use distinct paths. Parent folders are created and a compile failure leaves
+the previous output intact. Serve or embed only the compiled output and retain
+required license notices. Minification does not conceal secrets.
