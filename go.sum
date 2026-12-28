@@ -22,6 +22,8 @@ github.com/marcuoli/go-htmx-table v0.2.2-0.20261117150223-61157d2ef968 h1:nzr2Ct
 github.com/marcuoli/go-htmx-table v0.2.2-0.20261117150223-61157d2ef968/go.mod h1:mSfKwNbaoMJkr2L6qqVmrLl5kJt8kt+CC/nRKzLKeCo=
 github.com/marcuoli/go-versioning v0.3.2-0.20261106100520-4c3c478eb827 h1:GfBzTqk1P9mtbm+U5PVmhTi8csNebXXn4E0wigrlmEs=
 github.com/marcuoli/go-versioning v0.3.2-0.20261106100520-4c3c478eb827/go.mod h1:+vq2UFaW1s/5rVgOI0YDY9lk93QWWUuqJ4JA8u6nS8A=
+github.com/marcuoli/htmx-ui-assets v1.1.0 h1:NhLRGg8eHohh8dMQxkEwPBKgVHHN4XvGcTifdNl2EYE=
+github.com/marcuoli/htmx-ui-assets v1.1.0/go.mod h1:4TucsYY71ci1pUT7FrRcenjbmgspIhYsEmUm9+7gHw8=
 github.com/mattn/go-colorable v0.1.16 h1:+2YjeAe7xP1OQbZW1jERPWWCDLlNqFNCvjiqGiAt84A=
 github.com/mattn/go-colorable v0.1.16/go.mod h1:6LmQG8QLFO4G5z1gPvYEzlUgJ2wF+stgPZH1UqBm1s8=
 github.com/mattn/go-isatty v0.0.24 h1:tGZZoVgT/KiqK1c8ocVLeDS8BSWMRd47J3Lbz7vsReI=

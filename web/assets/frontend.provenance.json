@@ -20,13 +20,13 @@
     {
       "package": "htmx.org",
       "alias": "htmx4",
-      "version": "4.0.1",
-      "source": "https://registry.npmjs.org/htmx.org/-/htmx.org-4.0.1.tgz",
-      "integrity": "sha512-oF7JgXhDW9UXCy/k1ZYFUQgzu/rm19ORWPSPNL91vPluB2PB9+MV55tyQdH/w7o2EAbTYUG5SDW1R60mdkdqGg==",
+      "version": "4.0.2",
+      "source": "https://registry.npmjs.org/htmx.org/-/htmx.org-4.0.2.tgz",
+      "integrity": "sha512-rt+yUQwgQXLhpMZQZmT97vP9wiThqfTyxsPy60WntlQHKyS0o4uBCbcdNWOTh6n5LCCPuI8WYSQedP1K7xaQlQ==",
       "files": {
         "htmx4.min.js": {
           "source": "dist/htmx.min.js",
-          "sha256": "a0abb04f2f45a1f89d1d4844023245537e5e6014c87b144553e0607b4cc32130"
+          "sha256": "fd25ba3fe5e44768756f23862a6daa4f928192199a121e825e882e719bc8aabd"
         },
         "htmx4-alpine-compat.min.js": {
           "source": "dist/ext/hx-alpine-compat.min.js",
@@ -41,16 +41,16 @@
     {
       "package": "alpinejs",
       "alias": "alpinejs",
-      "version": "3.17.5",
-      "source": "https://registry.npmjs.org/alpinejs/-/alpinejs-3.17.5.tgz",
-      "integrity": "sha512-XewMqRC6zjy8iaUPn86dxjvooAsNai3hUtQbdn0A5H2w7Jt10xHGZ1SczN5+Dvp3UKkuSEt9moy/UaUWOwKdnQ==",
+      "version": "3.17.6",
+      "source": "https://registry.npmjs.org/alpinejs/-/alpinejs-3.17.6.tgz",
+      "integrity": "sha512-cUjW/G/rjIUy9o/XKnwHFOeQ3+k00p4gs+coaKMxA68Zhs3ZNpMsjTANA0ibsY3hP+9ZnvGVumQzsO1SUQeTRA==",
       "files": {
         "alpine.min.js": {
           "source": "dist/cdn.min.js",
-          "sha256": "b4036e9e9ac22fa6f6ae1ba292e015e1f3e9c85d0d79e73e4c8eb9bb139b522e"
+          "sha256": "ec12bbfe1107631b4947819a300ba3a10d648ce440902b66e791f97c044c23fe"
         },
         "alpine.LICENSE.txt": {
-          "source": "https://raw.githubusercontent.com/alpinejs/alpine/v3.17.5/LICENSE.md",
+          "source": "https://raw.githubusercontent.com/alpinejs/alpine/v3.17.6/LICENSE.md",
           "gitBlob": "5e2d12a117601f7f6b083c8ae23f844c99f04e4d",
           "sha256": "08b7502da6e7aa1d0bbdc97d220fbf669b9366c61bd0f072238283c89bc4773a"
         }
@@ -59,9 +59,9 @@
     {
       "package": "@vue/reactivity",
       "alias": "@vue/reactivity",
-      "version": "3.5.45",
-      "source": "https://registry.npmjs.org/@vue/reactivity/-/reactivity-3.5.45.tgz",
-      "integrity": "sha512-WqkyubNWpI4OYBOipSrjIssMdJO8K1i9Zts/Wm8Er10/0msOEwCyWWWvZnAI7WW3kQsTong6DJp8Cbb+vd4cPA==",
+      "version": "3.5.48",
+      "source": "https://registry.npmjs.org/@vue/reactivity/-/reactivity-3.5.48.tgz",
+      "integrity": "sha512-WRxdFLPq8nEx7/jMx69G36OE42K5eTqTYu/2j0Bq+CnaCnMWluWRrFTLCKzu5hVC/tTBwVvAElhR2weLnViY/g==",
       "files": {
         "alpine-vue-reactivity.LICENSE.txt": {
           "source": "LICENSE",
@@ -72,9 +72,9 @@
     {
       "package": "@vue/shared",
       "alias": "@vue/shared",
-      "version": "3.5.45",
-      "source": "https://registry.npmjs.org/@vue/shared/-/shared-3.5.45.tgz",
-      "integrity": "sha512-ue9fgHmVNPlP7iW3+cxoBX/Cnlw53dHlVSw0JKGY6z1lObg8pHoj928M2nzG4/yVsMZ3NaRZ2s2z61uC16NDwQ==",
+      "version": "3.5.48",
+      "source": "https://registry.npmjs.org/@vue/shared/-/shared-3.5.48.tgz",
+      "integrity": "sha512-ikUHOOKXU+tw2kbPWqEh++rIOXac/ruO7RCEn+iQV0QrtwZUTdBrfmx+i54QyNXLMx5FKxtXcX8jJolwA1WVgw==",
       "files": {
         "alpine-vue-shared.LICENSE.txt": {
           "source": "LICENSE",

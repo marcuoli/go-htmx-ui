@@ -34,12 +34,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-          cache: npm
-          cache-dependency-path: web/package-lock.json
+          # The npm lock comes from the verified shared Go module.
       - run: go mod download
       - run: go tool go-versioning inspect --repo . --json
       - run: go tool templ generate
-      - run: npm --prefix web ci && npm --prefix web run build && npm --prefix web test
+      - run: npm --prefix web run build && npm --prefix web test
       - run: git diff --exit-code
       - run: go test ./... && go vet ./... && go mod verify
       - name: Inspect compiled asset distribution and actual Go embed inventory

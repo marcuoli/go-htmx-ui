@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cpSync,readFileSync,mkdtempSync,rmSync,writeFileSync} from 'node:fs';
+import {mkdirSync,readFileSync,mkdtempSync,rmSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -9,7 +9,7 @@ import vm from 'node:vm';
 import {copyRuntimeAssets,runtimeNames,assetInventory} from '../scripts/compile-runtime.mjs';
 
 const webRoot=fileURLToPath(new URL('../',import.meta.url));
-const modules=process.env.GO_HTMX_UI_NODE_MODULES||join(webRoot,'node_modules');
+import {shared} from '../scripts/shared.mjs';
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 
 test('compiled runtimes coexist with application lexical bindings and expose no helper globals',()=>{
@@ -29,14 +29,14 @@ test('compiled runtimes coexist with application lexical bindings and expose no 
 test('embedded runtimes match the pinned shared build without source or maps',()=>{
  const output=mkdtempSync(join(tmpdir(),'go-htmx-ui-compile-test-'));
  try {
-  const names=copyRuntimeAssets({webRoot,modules,output});
+  const names=copyRuntimeAssets({webRoot,output});
   const provenance=JSON.parse(readFileSync(join(output,'compiled.provenance.json'),'utf8'));
   assert.equal(provenance.options.minify,true);
   assert.equal(provenance.options.sourcemap,false);
   assert.deepEqual(provenance.files.map(file=>file.name),runtimeNames);
   for(const name of names)assert.deepEqual(readFileSync(join(output,name)),readFileSync(join(webRoot,'assets',name)),name+' compilation drift');
   for(const file of provenance.files){
-   const original=readFileSync(join(modules,'htmx-ui-assets',file.source),'utf8').replaceAll('\r\n','\n');
+   const original=readFileSync(join(shared,file.source),'utf8').replaceAll('\r\n','\n');
    const compiled=readFileSync(join(output,file.name));
    assert.equal(sha(original),file.sourceSHA256);
    assert.equal(sha(compiled),file.sha256);
@@ -61,8 +61,9 @@ test('tampered shared scripts and manifest fail before promotion',()=>{
  const scratch=mkdtempSync(join(tmpdir(),'shared-runtime-'));
  try {
   const dist=join(scratch,'htmx-ui-assets','dist');
-  cpSync(join(modules,'htmx-ui-assets','dist'),dist,{recursive:true});
-  const copy=()=>copyRuntimeAssets({webRoot,modules:scratch,output:join(scratch,'missing')});
+  mkdirSync(dist,{recursive:true});
+  writeFileSync(join(dist,'manifest.json'),readFileSync(join(shared,'dist/manifest.json')));
+  const copy=()=>copyRuntimeAssets({webRoot,root:join(scratch,'htmx-ui-assets'),output:join(scratch,'missing')});
   writeFileSync(join(dist,runtimeNames[0]),'unapproved');
   assert.throws(copy,/Shared runtime mismatch/);
   writeFileSync(join(dist,'manifest.json'),'{}');

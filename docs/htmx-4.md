@@ -1,10 +1,18 @@
 # HTMX 2 and 4 compatibility
 
-The module owns the official HTMX runtimes, local asset serving and load order.
+htmx-ui-assets provides the official HTMX runtimes. Go owns local serving and load order.
 HTMX2 remains the compatibility default; explicit HTMX4 selection is a consuming
 app migration. Its chart controller supports both lifecycle event contracts.
 
-## Verified scope
+## Shared v1.1.0 qualification
+
+Edge 159 on Windows exercised HTMX 2.0.11 and 4.0.2 with Alpine 3.17.6.
+Both passed keyboard and SVG activation, 48 theme and geometry cases per core,
+live fragment replacement, feedback controls and chart checks. The HTMX 2
+socket fixture passed offline start, reconnect and cleanup with charts on and
+off. The HTMX 4 companion page verified Alpine after a swap without WebSockets.
+
+## Earlier verified releases
 
 | Runtime | Companion | Verified behavior |
 |---|---|---|

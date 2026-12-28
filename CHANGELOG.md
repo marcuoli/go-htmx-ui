@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Centralize framework snapshots and compiler tools in htmx-ui-assets v1.1.0. Adopt Alpine 3.17.6 and opt-in HTMX 4.0.2. HTMX 2 remains the default.
+
 - Consume the four browser runtimes from htmx-ui-assets v1.0.0 with verified hashes and unchanged public JavaScript.
 
 - Compile standalone app JavaScript with `js --input FILE --output FILE` and the official esbuild Go API. Go 1.27.5 is required for standard-library security fixes.

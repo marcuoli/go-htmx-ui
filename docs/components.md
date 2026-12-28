@@ -184,7 +184,7 @@ extension is selected and ordered by the shared loader. The `/alpine` showcase
 uses these shared assets directly, with no app-owned framework routes or external
 node_modules argument. See [shared frontend resources](frontend-assets.md) for
 script ordering, CSP, custom CSS builds and consumer migration.
-Qualified runtime combinations: Alpine 3.17.5 with HTMX 2.0.11, and Alpine
+Earlier qualified runtime combinations: Alpine 3.17.5 with HTMX 2.0.11, and Alpine
 3.17.5 with HTMX 4.0.1 plus its official compatibility extension. Live innerHTML
 fragment swaps initialized bindings and charts; repeated replacements disposed
 old charts and initialized new ones under both versions. This does not qualify
@@ -272,8 +272,12 @@ information in `WidgetData`; ECharts graphics alone are not a data table.
 
 For app-owned browser behavior, [compile standalone scripts](../README.md#compile-application-javascript) before embedding them. Shared UI runtimes already ship compiled.
 
-The [shared browser runtimes](https://github.com/marcuoli/htmx-ui-assets/tree/0ae9c1114ff8304ee6cb9fb7bdc85a4972b19335) (v1.0.0)
-own appearance, feedback, chart formatting and chart lifecycle behavior.
-Change these scripts upstream. Go embeds verified compiled files for offline use.
-Framework loading, CSS and native components remain adapter-specific.
-[Rust adoption](https://github.com/marcuoli/rust-htmx-ui/issues/27) is tracked independently.
+[htmx-ui-assets v1.1.0](https://github.com/marcuoli/htmx-ui-assets/releases/tag/v1.1.0)
+owns the shared runtimes, framework versions, npm lock, licenses and build tools.
+Go and [Rust](https://github.com/marcuoli/rust-htmx-ui/issues/29) select their
+respective global and private CSP bundles from that release. Each adapter owns
+its templates, stylesheet inputs and resource selection. Apps keep using the
+existing Go commands and embedded URLs. No npm installation is needed by apps.
+
+The [current browser checks](htmx-4.md#shared-v110-qualification) cover
+Alpine 3.17.6 with default HTMX 2.0.11 and opt-in HTMX 4.0.2.
