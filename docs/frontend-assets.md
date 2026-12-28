@@ -30,7 +30,7 @@ package download is used in the browser.
 `WebSocket: true` opts into official `htmx-ext-ws` 2.0.4 after the HTMX 2
 core. Disabled frontend suppresses it; HTMX 4 plus WebSocket returns an error.
 It never enables charts. See [WebSocket integration](websocket.md).
-Authored first-party runtimes live in `web/src` and are compiled with pinned
+Shared runtimes live in [htmx-ui-assets](https://github.com/marcuoli/htmx-ui-assets) and are compiled with pinned
 esbuild 0.28.2 into stable public filenames. The explicit Go embed contains
 compiled snapshots, notices and hashed inventory/provenance only; see
 [compiled assets](compiled-assets.md). Node is needed to regenerate library

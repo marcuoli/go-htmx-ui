@@ -1,7 +1,9 @@
 # Compiled browser assets and distribution
 
-Authored first-party JavaScript lives under `web/src`, and stylesheet inputs
-under `web/styles`. Neither directory is embedded. The pinned esbuild 0.28.2
+The four JavaScript runtimes come from [htmx-ui-assets v1.0.0](https://github.com/marcuoli/htmx-ui-assets/releases/tag/v1.0.0).
+The npm lock pins the Git commit and archive integrity. Update the dependency
+and reviewed manifest SHA-256 together in `web/scripts/compile-runtime.mjs`.
+Only verified outputs are copied. Stylesheet inputs stay in `web/styles`. The pinned esbuild 0.28.2
 compiler produces minified IIFE runtime snapshots with no source maps. The
 outer closure also isolates compiler-generated helpers from application globals.
 Tailwind 4.3.5

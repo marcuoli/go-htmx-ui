@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,mkdtempSync,rmSync,writeFileSync} from 'node:fs';
+import {cpSync,readFileSync,mkdtempSync,rmSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
-import {compileRuntimeAssets,runtimeNames,assetInventory} from '../scripts/compile-runtime.mjs';
+import {copyRuntimeAssets,runtimeNames,assetInventory} from '../scripts/compile-runtime.mjs';
 
 const webRoot=fileURLToPath(new URL('../',import.meta.url));
 const modules=process.env.GO_HTMX_UI_NODE_MODULES||join(webRoot,'node_modules');
@@ -26,17 +26,17 @@ test('compiled runtimes coexist with application lexical bindings and expose no 
  for(const [namespace,method] of [['ui','setAppearance'],['feedback','openModal'],['echarts','render']])assert.equal(typeof context.window.GoHTMXUI[namespace][method],'function');
 });
 
-test('embedded authored runtimes reproduce the pinned compiler output without source or maps',()=>{
+test('embedded runtimes match the pinned shared build without source or maps',()=>{
  const output=mkdtempSync(join(tmpdir(),'go-htmx-ui-compile-test-'));
  try {
-  const names=compileRuntimeAssets({webRoot,modules,output});
+  const names=copyRuntimeAssets({webRoot,modules,output});
   const provenance=JSON.parse(readFileSync(join(output,'compiled.provenance.json'),'utf8'));
   assert.equal(provenance.options.minify,true);
   assert.equal(provenance.options.sourcemap,false);
   assert.deepEqual(provenance.files.map(file=>file.name),runtimeNames);
   for(const name of names)assert.deepEqual(readFileSync(join(output,name)),readFileSync(join(webRoot,'assets',name)),name+' compilation drift');
   for(const file of provenance.files){
-   const original=readFileSync(join(webRoot,file.source),'utf8').replaceAll('\r\n','\n');
+   const original=readFileSync(join(modules,'htmx-ui-assets',file.source),'utf8').replaceAll('\r\n','\n');
    const compiled=readFileSync(join(output,file.name));
    assert.equal(sha(original),file.sourceSHA256);
    assert.equal(sha(compiled),file.sha256);
@@ -55,4 +55,17 @@ test('distribution inventory rejects source file types and embedded source maps'
   writeFileSync(join(output,'runtime.js'),'//# sourceMappingURL=data:application/json;base64,e30=');
   assert.throws(()=>assetInventory(output,['runtime.js']),/Source\/map/);
  }finally{rmSync(output,{recursive:true});}
+});
+
+test('tampered shared scripts and manifest fail before promotion',()=>{
+ const scratch=mkdtempSync(join(tmpdir(),'shared-runtime-'));
+ try {
+  const dist=join(scratch,'htmx-ui-assets','dist');
+  cpSync(join(modules,'htmx-ui-assets','dist'),dist,{recursive:true});
+  const copy=()=>copyRuntimeAssets({webRoot,modules:scratch,output:join(scratch,'missing')});
+  writeFileSync(join(dist,runtimeNames[0]),'unapproved');
+  assert.throws(copy,/Shared runtime mismatch/);
+  writeFileSync(join(dist,'manifest.json'),'{}');
+  assert.throws(copy,/Unexpected shared runtime manifest/);
+ }finally{rmSync(scratch,{recursive:true,force:true});}
 });
