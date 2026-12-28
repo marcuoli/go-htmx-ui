@@ -1,15 +1,15 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
+import {shared} from './shared.mjs';
 
 export const runtimeNames=['echarts-format.js','ui-htmx-charts.js','ui-runtime.js','ui-feedback.js'];
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 
-// Pin the reviewed manifest independently of the npm archive. Only these
-// outputs may cross from the shared build dependency into the Go embed.
+// Require the reviewed manifest in addition to the Go module checksum.
+// Only these outputs cross into the Go embed.
 const manifestSHA='31756b8fbc4306f189cdf6dc2dd6a6153cb0143021d6feafc26d2d66279f435c';
-export function copyRuntimeAssets({webRoot,modules,output}) {
- const root=join(modules,'htmx-ui-assets');
+export function copyRuntimeAssets({webRoot,root=shared,output}) {
  const dist=join(root,'dist');
  const metadata=readFileSync(join(dist,'manifest.json'));
  if(sha(metadata)!==manifestSHA)throw new Error('Unexpected shared runtime manifest');

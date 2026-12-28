@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {themeCSS} from '../scripts/theme-css.mjs';
+import {shared} from '../scripts/shared.mjs';
+import {pathToFileURL} from 'node:url';
+import {join} from 'node:path';
+const {themeCSS}=await import(pathToFileURL(join(shared,'tools/theme-css.mjs')));
 
 const themes=JSON.parse(fs.readFileSync(new URL('../styles/themes.json',import.meta.url),'utf8'));
 const luminance=hex=>hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);

@@ -19,7 +19,7 @@ mux.Handle("GET /ui/shared/", ui.AssetHandler("/ui/shared/"))
 @ui.Head(ui.HeadProps{AssetPrefix: "/ui/shared/", Frontend: true, Charts: true})
 ```
 
-The handler serves compiled Tailwind CSS, pinned HTMX 2.0.11, Alpine 3.17.5 and
+The handler serves compiled Tailwind CSS, pinned HTMX 2.0.11, Alpine 3.17.6 and
 optional ECharts from embedded local files. `ui.Page` enables shared appearance,
 feedback, HTMX and Alpine by default. A plain zero-valued `ui.Head` retains its
 stylesheet-only behavior for compatibility; set `Frontend: true` to enable the
@@ -44,7 +44,7 @@ existing `allowEval`, `includeIndicatorStyles`, `selfRequestsOnly`, response
 handling and CSRF settings remain app configuration.
 
 HTMX 2 remains the compatibility default. Explicit `HTMX: ui.HTMX4` selects the
-embedded official 4.0.1 core; its official Alpine compatibility extension loads
+embedded official 4.0.2 core; its official Alpine compatibility extension loads
 between the core and Alpine when Alpine is enabled. See [HTMX migration](htmx-4.md).
 `PageProps.ExtraHead` runs after shared UI/chart assets and before the framework
 scripts, so app initialization can register `alpine:init` handlers before startup.
@@ -88,7 +88,7 @@ in the consuming app's build script.
 
 Official targets are Windows x64, Linux x64/arm64 (glibc or explicit `--musl`),
 and macOS x64/arm64. Unsupported targets fail before downloading. The module
-records the release URLs and digests in `internal/frontendbuild/tailwind.json`,
+records the release URLs and digests in `htmx-ui-assets/frontendbuild/tailwind.json`,
 cross-checked against the official checksum file. A single module upgrade updates
 the browser distributions and build compiler contract. You may register the
 command as a Go `tool` directive, using the same full module tag.

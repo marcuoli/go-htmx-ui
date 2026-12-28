@@ -175,7 +175,7 @@ private HTMX 2.0.11 singleton in alternative `ui-core-ws.js`; raw HTMX/Alpine
 globals remain absent. Go instead loads the official extension after its public
 HTMX 2 core and retains explicit HTMX 4 selection. This intentional resource/API
 difference preserves each library's established runtime contract. Rust qualifies
-Alpine CSP 3.17.6; this Go release uses Alpine 3.17.5.
+Alpine CSP 3.17.6; Go 0.14.1 uses Alpine 3.17.5.
 
 The [Rust owner's source-qualification receipt](https://github.com/marcuoli/rust-htmx-ui/issues/22#issuecomment-7324038658)
 records 21 explicit compiled payload files and authored-runtime IIFEs without
@@ -246,8 +246,14 @@ Existing releases retain their original contents and qualification.
 
 [Go #49](https://github.com/marcuoli/go-htmx-ui/issues/49) adds the standalone `js` command with LF output, ES2020 IIFE isolation and explicit globals. Rust v0.5.0 (`ec8d700`) builds its own assets internally. The equivalent app command is tracked separately in [Rust #25](https://github.com/marcuoli/rust-htmx-ui/issues/25). No released CLI parity is assumed.
 
-The [shared browser runtimes](https://github.com/marcuoli/htmx-ui-assets/tree/0ae9c1114ff8304ee6cb9fb7bdc85a4972b19335) (v1.0.0)
-own appearance, feedback, chart formatting and chart lifecycle behavior.
-Change these scripts upstream. Go embeds verified compiled files for offline use.
-Framework loading, CSS and native components remain adapter-specific.
-[Rust adoption](https://github.com/marcuoli/rust-htmx-ui/issues/27) is tracked independently.
+[htmx-ui-assets v1.1.0](https://github.com/marcuoli/htmx-ui-assets/releases/tag/v1.1.0)
+owns the shared runtimes, framework versions, npm lock, licenses and build tools.
+Go and [Rust](https://github.com/marcuoli/rust-htmx-ui/issues/29) select their
+respective global and private CSP bundles from that release. Each adapter owns
+its templates, stylesheet inputs and resource selection. Apps keep using the
+existing Go commands and embedded URLs. No npm installation is needed by apps.
+
+Go #53 consumed the signed v1.1.0 module at `2258e847c6ff8657bedaf9c19fc1ee71cf57eaaf`.
+[Edge 159 coverage](htmx-4.md#shared-v110-qualification) applies to the Go adapter.
+The two private CSP bundles match Rust v0.6.0 byte for byte. Rust qualification
+and publication remain independently tracked in the linked owner issue.

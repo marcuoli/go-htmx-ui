@@ -1,8 +1,11 @@
 # Compiled browser assets and distribution
 
-The four JavaScript runtimes come from [htmx-ui-assets v1.0.0](https://github.com/marcuoli/htmx-ui-assets/releases/tag/v1.0.0).
-The npm lock pins the Git commit and archive integrity. Update the dependency
-and reviewed manifest SHA-256 together in `web/scripts/compile-runtime.mjs`.
+The [shared toolchain](https://github.com/marcuoli/htmx-ui-assets/releases/tag/v1.1.0)
+owns all frontend dependencies, the npm lock, framework variants and compiler tools.
+Upgrade its verified release in go.mod. The Go build selects the global HTMX and
+Alpine distributions and checks each file against the shared framework manifest.
+When the four runtime files change, review their manifest hash in
+`web/scripts/compile-runtime.mjs` too.
 Only verified outputs are copied. Stylesheet inputs stay in `web/styles`. The pinned esbuild 0.28.2
 compiler produces minified IIFE runtime snapshots with no source maps. The
 outer closure also isolates compiler-generated helpers from application globals.

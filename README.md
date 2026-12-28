@@ -208,7 +208,6 @@ after the formatter; the official `echarts.min.js` engine is unchanged.
 
 ```sh
 go tool templ generate
-npm --prefix web ci
 npm --prefix web run build
 npm --prefix web test
 go test ./...
@@ -266,8 +265,9 @@ the published dependency. Publication uses the reviewed local go-versioning CLI
 to allocate the full identity against the final merge commit; source inspection
 and release validation never infer it from a dependency's version or wall clock.
 
-For dependencies outside the checkout, set `GO_HTMX_UI_NODE_MODULES` to an
-absolute `node_modules` directory containing the pinned frontend dependencies.
+The asset builder resolves htmx-ui-assets from go.mod and runs npm ci with
+its verified lock in temporary storage. Use Node 24 or later for regeneration.
+No frontend packages are installed in this checkout or in the Go module cache.
 The asset builder resolves sources relative to its own script and uses the OS
 temporary directory selected by the caller (for example, `TEMP`/`TMPDIR`).
 Use `--output-dir /absolute/artifact/directory` for retained outputs and optionally
@@ -335,8 +335,9 @@ Use distinct paths. Parent folders are created and a compile failure leaves
 the previous output intact. Serve or embed only the compiled output and retain
 required license notices. Minification does not conceal secrets.
 
-The [shared browser runtimes](https://github.com/marcuoli/htmx-ui-assets/tree/0ae9c1114ff8304ee6cb9fb7bdc85a4972b19335) (v1.0.0)
-own appearance, feedback, chart formatting and chart lifecycle behavior.
-Change these scripts upstream. Go embeds verified compiled files for offline use.
-Framework loading, CSS and native components remain adapter-specific.
-[Rust adoption](https://github.com/marcuoli/rust-htmx-ui/issues/27) is tracked independently.
+[htmx-ui-assets v1.1.0](https://github.com/marcuoli/htmx-ui-assets/releases/tag/v1.1.0)
+owns the shared runtimes, framework versions, npm lock, licenses and build tools.
+Go and [Rust](https://github.com/marcuoli/rust-htmx-ui/issues/29) select their
+respective global and private CSP bundles from that release. Each adapter owns
+its templates, stylesheet inputs and resource selection. Apps keep using the
+existing Go commands and embedded URLs. No npm installation is needed by apps.
