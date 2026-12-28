@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Consume the four browser runtimes from htmx-ui-assets v1.0.0 with verified hashes and unchanged public JavaScript.
+
 - Compile standalone app JavaScript with `js --input FILE --output FILE` and the official esbuild Go API. Go 1.27.5 is required for standard-library security fixes.
 
 ## 0.14.1+20261201.43

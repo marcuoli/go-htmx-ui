@@ -245,3 +245,9 @@ Existing releases retain their original contents and qualification.
 ## Application JavaScript builds
 
 [Go #49](https://github.com/marcuoli/go-htmx-ui/issues/49) adds the standalone `js` command with LF output, ES2020 IIFE isolation and explicit globals. Rust v0.5.0 (`ec8d700`) builds its own assets internally. The equivalent app command is tracked separately in [Rust #25](https://github.com/marcuoli/rust-htmx-ui/issues/25). No released CLI parity is assumed.
+
+The [shared browser runtimes](https://github.com/marcuoli/htmx-ui-assets/tree/0ae9c1114ff8304ee6cb9fb7bdc85a4972b19335) (v1.0.0)
+own appearance, feedback, chart formatting and chart lifecycle behavior.
+Change these scripts upstream. Go embeds verified compiled files for offline use.
+Framework loading, CSS and native components remain adapter-specific.
+[Rust adoption](https://github.com/marcuoli/rust-htmx-ui/issues/27) is tracked independently.

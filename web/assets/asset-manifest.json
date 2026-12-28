@@ -91,8 +91,8 @@
     {
       "name": "go-htmx-ui.NOTICE.txt",
       "kind": "notice",
-      "size": 2318,
-      "sha256": "b36f63874ea31039d0ab6ccc85891222079330890bbffc0b6568903f5f79f082"
+      "size": 2479,
+      "sha256": "3e4694e8b0f28e2cabf328215615d8ed5d9e88d89a7c0886b6916f6d8037aadf"
     },
     {
       "name": "htmx-ws.LICENSE.txt",

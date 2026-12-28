@@ -334,3 +334,9 @@ Static imports fail and dynamic runtime loading is outside this command's scope.
 Use distinct paths. Parent folders are created and a compile failure leaves
 the previous output intact. Serve or embed only the compiled output and retain
 required license notices. Minification does not conceal secrets.
+
+The [shared browser runtimes](https://github.com/marcuoli/htmx-ui-assets/tree/0ae9c1114ff8304ee6cb9fb7bdc85a4972b19335) (v1.0.0)
+own appearance, feedback, chart formatting and chart lifecycle behavior.
+Change these scripts upstream. Go embeds verified compiled files for offline use.
+Framework loading, CSS and native components remain adapter-specific.
+[Rust adoption](https://github.com/marcuoli/rust-htmx-ui/issues/27) is tracked independently.

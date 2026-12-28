@@ -13,5 +13,6 @@ All listed files are served by ui.Assets(). echarts.provenance.json records the 
 frontend.provenance.json records browser-package identities, npm integrity and all copied hashes. Alpine's npm tarball omits the MIT text; the exact tagged upstream license and blob/hash provenance are retained under web/third_party. No dependency source or distribution is patched.
 
 - HTMX WebSocket extension 2.0.4: 0BSD; exact official `dist/ws.min.js`, with `htmx-ws.LICENSE.txt`. It is available locally and loads only when explicitly requested with HTMX 2.
+- htmx-ui-assets v1.0.0 (https://github.com/marcuoli/htmx-ui-assets), MIT. The four shared scripts use the same copyright and license as go-htmx-ui.LICENSE.txt.
 - esbuild 0.28.2: MIT; the pinned build-time compiler minifies the four authored first-party runtimes. Its notice is `esbuild.LICENSE.txt`; `compiled.provenance.json` records compiler integrity, options and input/output hashes. Original runtime inputs and source maps are not embedded or distributed.
 - Coder WebSocket v1.8.15: ISC; used only by the internal loopback browser qualification fixture, not the public browser assets or application transport API.

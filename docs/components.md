@@ -271,3 +271,9 @@ information in `WidgetData`; ECharts graphics alone are not a data table.
 5. Keep tables in go-htmx-table, and transport/history/business rules in the app.
 
 For app-owned browser behavior, [compile standalone scripts](../README.md#compile-application-javascript) before embedding them. Shared UI runtimes already ship compiled.
+
+The [shared browser runtimes](https://github.com/marcuoli/htmx-ui-assets/tree/0ae9c1114ff8304ee6cb9fb7bdc85a4972b19335) (v1.0.0)
+own appearance, feedback, chart formatting and chart lifecycle behavior.
+Change these scripts upstream. Go embeds verified compiled files for offline use.
+Framework loading, CSS and native components remain adapter-specific.
+[Rust adoption](https://github.com/marcuoli/rust-htmx-ui/issues/27) is tracked independently.
