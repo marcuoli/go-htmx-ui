@@ -1,5 +1,5 @@
 import {spawnSync} from 'node:child_process';
-import {mkdtempSync,writeFileSync,copyFileSync,cpSync,rmSync,mkdirSync} from 'node:fs';
+import {mkdtempSync,writeFileSync,copyFileSync,rmSync,mkdirSync} from 'node:fs';
 import {join,resolve,isAbsolute} from 'node:path';
 import {tmpdir} from 'node:os';
 import {shared,vendor} from './shared.mjs';
@@ -22,7 +22,11 @@ function run(command,args,cwd){
 try {
  output=output||join(scratch,'output');mkdirSync(output,{recursive:true});
  // Install the exact upstream lock outside both the checkout and module cache.
- for(const name of ['package.json','package-lock.json','tools'])cpSync(join(shared,name),join(scratch,name),{recursive:true});
+ // Copy individual files so read-only module directory modes cannot prevent cleanup.
+ mkdirSync(join(scratch,'tools'));
+ for(const name of ['package.json','package-lock.json','tools/styles.mjs','tools/theme-css.mjs']){
+  copyFileSync(join(shared,name),join(scratch,name));
+ }
  if(!process.env.npm_execpath)throw Error('Run npm --prefix web run build');
  run(process.execPath,[process.env.npm_execpath,'ci','--prefix',scratch,'--ignore-scripts','--no-fund'],scratch);
  run(process.execPath,[join(scratch,'tools/styles.mjs'),join(output,'ui.css')],webRoot);

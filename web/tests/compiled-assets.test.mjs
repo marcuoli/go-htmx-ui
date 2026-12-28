@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {chmodSync,cpSync,readFileSync,mkdtempSync,rmSync,writeFileSync} from 'node:fs';
+import {mkdirSync,readFileSync,mkdtempSync,rmSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -61,9 +61,9 @@ test('tampered shared scripts and manifest fail before promotion',()=>{
  const scratch=mkdtempSync(join(tmpdir(),'shared-runtime-'));
  try {
   const dist=join(scratch,'htmx-ui-assets','dist');
-  cpSync(join(shared,'dist'),dist,{recursive:true});
+  mkdirSync(dist,{recursive:true});
+  writeFileSync(join(dist,'manifest.json'),readFileSync(join(shared,'dist/manifest.json')));
   const copy=()=>copyRuntimeAssets({webRoot,root:join(scratch,'htmx-ui-assets'),output:join(scratch,'missing')});
-  for(const file of [runtimeNames[0],'manifest.json'])chmodSync(join(dist,file),0o600);
   writeFileSync(join(dist,runtimeNames[0]),'unapproved');
   assert.throws(copy,/Shared runtime mismatch/);
   writeFileSync(join(dist,'manifest.json'),'{}');
