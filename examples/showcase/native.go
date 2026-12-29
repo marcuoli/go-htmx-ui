@@ -2,7 +2,8 @@ package main
 
 import (
 	_ "embed"
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	ui "github.com/marcuoli/go-htmx-ui"
 )
 
@@ -12,10 +13,13 @@ import (
 var nativeExamplesJSON []byte
 
 type chartExample struct {
-	ID, Title, Description, Section string
-	Option                          json.RawMessage
-	Config                          ui.EChartsConfig
-	Compact                         bool
+	ID          string           `json:"id"`
+	Title       string           `json:"title"`
+	Description string           `json:"description"`
+	Section     string           `json:"section"`
+	Option      jsontext.Value   `json:"option"`
+	Config      ui.EChartsConfig `json:"config"`
+	Compact     bool             `json:"compact"`
 }
 
 func nativeExamples(section string) []chartExample {
@@ -31,12 +35,12 @@ func nativeExamples(section string) []chartExample {
 	}
 	return selected
 }
-func rawOption(option json.RawMessage) string {
+func rawOption(option jsontext.Value) string {
 	var output any
 	if err := json.Unmarshal(option, &output); err != nil {
 		panic(err)
 	}
-	data, err := json.MarshalIndent(output, "", "  ")
+	data, err := json.Marshal(output, json.Deterministic(true), jsontext.WithIndent("  "), jsontext.EscapeForHTML(true), jsontext.EscapeForJS(true))
 	if err != nil {
 		panic(err)
 	}

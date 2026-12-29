@@ -1,7 +1,8 @@
 package chart
 
 import (
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"strings"
 	"testing"
 )
@@ -23,5 +24,26 @@ func TestNativeOptionsRejectLegacyAndExecutableValues(t *testing.T) {
 		if _, err := MarshalEChartsOption(value); err == nil {
 			t.Errorf("Accepted invalid option %T", value)
 		}
+	}
+}
+
+func TestNativeOptionWireFormat(t *testing.T) {
+	type sample struct {
+		Hidden bool  `json:"hidden,omitempty"`
+		Values []int `json:"values"`
+	}
+	got, err := MarshalEChartsOption(EChartsOption{"z": "<>&", "a": sample{}})
+	if err != nil || got != `{"a":{"values":null},"z":"\u003c\u003e\u0026"}` {
+		t.Fatalf("option = %s, %v", got, err)
+	}
+	for _, raw := range []jsontext.Value{jsontext.Value(`{"x":1,"x":2}`), jsontext.Value("{\"x\":\"\xff\"}")} {
+		if _, err := MarshalEChartsOption(raw); err == nil {
+			t.Errorf("accepted %q", raw)
+		}
+	}
+	zero := 0
+	data, err := json.Marshal(EChartsConfig{Events: EChartsEvents{Zoom: true}, Formats: []EChartsFormatBinding{{Format: EChartsValueFormat{Precision: &zero}}}})
+	if err != nil || string(data) != `{"formats":[{"target":"","format":{"precision":0}}],"events":{"zoom":true}}` {
+		t.Fatalf("config = %s, %v", data, err)
 	}
 }

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Use Go 1.27 encoding/json/v2 for JSON operations. Preserve caller-defined chart encodings and optional build metadata. Reject duplicate object names and invalid UTF-8 in raw chart JSON and compiled manifests.
+
 - Centralize framework snapshots and compiler tools in htmx-ui-assets v1.1.0. Adopt Alpine 3.17.6 and opt-in HTMX 4.0.2. HTMX 2 remains the default.
 
 - Consume the four browser runtimes from htmx-ui-assets v1.0.0 with verified hashes and unchanged public JavaScript.

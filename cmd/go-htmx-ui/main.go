@@ -3,7 +3,9 @@ package main
 
 import (
 	"context"
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"errors"
 	"flag"
 	"fmt"
@@ -13,8 +15,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/marcuoli/htmx-ui-assets/frontendbuild"
 	versioning "github.com/marcuoli/go-versioning"
+	"github.com/marcuoli/htmx-ui-assets/frontendbuild"
 )
 
 func main() {
@@ -32,7 +34,8 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 			return err
 		}
 		if len(args) == 2 && args[1] == "--json" {
-			return json.NewEncoder(stdout).Encode(info)
+			// go-versioning uses omitempty for the optional numeric build counter.
+			return json.MarshalEncode(jsontext.NewEncoder(stdout), info, jsonv1.OmitEmptyWithLegacySemantics(true))
 		}
 		if len(args) != 1 {
 			return errors.New("usage: go-htmx-ui version [--json]")
