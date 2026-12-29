@@ -3,7 +3,7 @@ package main
 import (
 	"bytes"
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"io"
 	"strings"
 	"testing"
@@ -16,6 +16,9 @@ func TestVersionCommandUsesSharedMetadata(t *testing.T) {
 	if err := run(context.Background(), []string{"version", "--json"}, &output, io.Discard); err != nil {
 		t.Fatal(err)
 	}
+	if !strings.HasSuffix(output.String(), "\n") || bytes.Count(output.Bytes(), []byte("\n")) != 1 {
+		t.Fatalf("expected one JSON line, got %q", output.String())
+	}
 	var got versioning.Info
 	if err := json.Unmarshal(output.Bytes(), &got); err != nil {
 		t.Fatal(err)
@@ -23,6 +26,9 @@ func TestVersionCommandUsesSharedMetadata(t *testing.T) {
 	want, err := versioning.CurrentBuild()
 	if err != nil {
 		t.Fatal(err)
+	}
+	if strings.Contains(output.String(), `"overall_build_number"`) != (want.OverallBuildNumber != 0) {
+		t.Fatal(output.String())
 	}
 	if got != want {
 		t.Fatalf("metadata = %+v, want %+v", got, want)

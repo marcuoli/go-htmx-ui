@@ -1,7 +1,9 @@
 package chart
 
 import (
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"fmt"
 )
 
@@ -23,7 +25,7 @@ type EChartsValueFormat struct {
 }
 type EChartsConversion struct {
 	Factor float64 `json:"factor"`
-	Offset float64 `json:"offset,omitempty"`
+	Offset float64 `json:"offset,omitzero"`
 }
 
 // EChartsFormatBinding installs a trusted callback only at a documented native
@@ -32,7 +34,7 @@ type EChartsFormatBinding struct {
 	Target    string             `json:"target"`
 	Format    EChartsValueFormat `json:"format"`
 	Dimension *int               `json:"dimension,omitempty"`
-	Compact   bool               `json:"compact,omitempty"`
+	Compact   bool               `json:"compact,omitzero"`
 }
 type EChartsTooltipValue struct {
 	Dimension *int               `json:"dimension,omitempty"`
@@ -55,14 +57,14 @@ type EChartsBubbleSize struct {
 	Max         *float64 `json:"max,omitempty"`
 }
 type EChartsEvents struct {
-	Select bool `json:"select,omitempty"`
-	Zoom   bool `json:"zoom,omitempty"`
+	Select bool `json:"select,omitzero"`
+	Zoom   bool `json:"zoom,omitzero"`
 }
 type EChartsMessages struct {
-	Empty       string `json:"empty,omitempty"`
+	Empty       string `json:"empty,omitzero"`
 	Error       string `json:"error,omitempty"`
 	Unavailable string `json:"unavailable,omitempty"`
-	Loading     string `json:"loading,omitempty"`
+	Loading     string `json:"loading,omitzero"`
 }
 
 // EChartsConfig contains only callbacks JSON cannot encode and shared lifecycle
@@ -70,7 +72,7 @@ type EChartsMessages struct {
 type EChartsConfig struct {
 	// TooltipOutside keeps short-chart tooltips outside the canvas. The shared
 	// runtime owns a text-only, viewport-bounded popup; native HTML stays disabled.
-	TooltipOutside bool                   `json:"tooltipOutside,omitempty"`
+	TooltipOutside bool                   `json:"tooltipOutside,omitzero"`
 	Locale         string                 `json:"locale,omitempty"`
 	TimeZone       string                 `json:"timeZone,omitempty"`
 	Formats        []EChartsFormatBinding `json:"formats,omitempty"`
@@ -78,19 +80,22 @@ type EChartsConfig struct {
 	BubbleSizes    []EChartsBubbleSize    `json:"bubbleSizes,omitempty"`
 	Events         EChartsEvents          `json:"events,omitzero"`
 	Messages       EChartsMessages        `json:"messages,omitzero"`
-	Empty          bool                   `json:"empty,omitempty"`
-	Loading        bool                   `json:"loading,omitempty"`
+	Empty          bool                   `json:"empty,omitzero"`
+	Loading        bool                   `json:"loading,omitzero"`
 }
 
 // MarshalEChartsOption serializes native JSON without generating JavaScript or
 // trusting HTML. Widgets escape the result into an attribute; JS-only clients use
 // JSON.stringify with the same native object. Runtime validation also applies.
 func MarshalEChartsOption(option any) (string, error) {
-	data, err := json.Marshal(option)
+	// Callers supply arbitrary types, including legacy omitempty tags, durations
+	// and byte arrays. Preserve their wire format while rejecting ambiguous JSON.
+	data, err := json.Marshal(option, jsonv1.DefaultOptionsV1(),
+		jsontext.AllowDuplicateNames(false), jsontext.AllowInvalidUTF8(false))
 	if err != nil {
 		return "", fmt.Errorf("marshal ECharts option: %w", err)
 	}
-	var object map[string]json.RawMessage
+	var object map[string]jsontext.Value
 	if err = json.Unmarshal(data, &object); err != nil || object == nil {
 		return "", fmt.Errorf("ECharts option must be a native JSON object")
 	}

@@ -6,7 +6,8 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/hex"
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"errors"
 	"flag"
 	"fmt"
@@ -223,5 +224,5 @@ func (f *fixture) state(w http.ResponseWriter, _ *http.Request) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	w.Header().Set("Content-Type", "application/json")
-	_ = json.NewEncoder(w).Encode(map[string]any{"online": f.online, "attempts": f.attempts, "opens": f.opens, "closes": f.closes, "sent": f.sent, "received": f.received, "active": len(f.connections), "sequence": f.sequence})
+	_ = json.MarshalEncode(jsontext.NewEncoder(w), map[string]any{"online": f.online, "attempts": f.attempts, "opens": f.opens, "closes": f.closes, "sent": f.sent, "received": f.received, "active": len(f.connections), "sequence": f.sequence}, json.Deterministic(true))
 }

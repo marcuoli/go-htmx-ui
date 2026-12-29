@@ -5,7 +5,7 @@ import (
 	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"fmt"
 	"io"
@@ -97,29 +97,30 @@ func VerifyAssetBundle(source io.ReaderAt, size int64) error {
 	return nil
 }
 
+type assetManifest struct {
+	SchemaVersion int `json:"schemaVersion"`
+	Files         []struct {
+		Name   string `json:"name"`
+		Kind   string `json:"kind"`
+		SHA256 string `json:"sha256"`
+		Size   int    `json:"size"`
+	} `json:"files"`
+	Aliases map[string]string `json:"aliases"`
+}
+
 func bundleFiles() (map[string][]byte, error) {
 	assets := Assets()
 	data, err := fs.ReadFile(assets, "asset-manifest.json")
 	if err != nil {
 		return nil, err
 	}
-	var manifest struct {
-		SchemaVersion int `json:"schemaVersion"`
-		Files         []struct {
-			Name   string `json:"name"`
-			Kind   string `json:"kind"`
-			SHA256 string `json:"sha256"`
-			Size   int    `json:"size"`
-		} `json:"files"`
-		Aliases map[string]string `json:"aliases"`
-	}
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	if err := decoder.Decode(&manifest); err != nil {
+	return parseBundleFiles(assets, data)
+}
+
+func parseBundleFiles(assets fs.FS, data []byte) (map[string][]byte, error) {
+	var manifest assetManifest
+	if err := json.Unmarshal(data, &manifest, json.RejectUnknownMembers(true)); err != nil {
 		return nil, err
-	}
-	if err := decoder.Decode(new(any)); err != io.EOF {
-		return nil, errors.New("trailing data in compiled asset manifest")
 	}
 	if manifest.SchemaVersion != 1 || len(manifest.Files) == 0 {
 		return nil, errors.New("unsupported compiled asset manifest")
