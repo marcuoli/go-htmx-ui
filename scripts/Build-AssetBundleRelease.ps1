@@ -1,4 +1,4 @@
-#Requires -Version 7.4
+#Requires -Version 7.7
 [CmdletBinding(SupportsShouldProcess)]
 param(
     [Parameter(Mandatory)][string]$MainRepository,
